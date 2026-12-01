@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuzin F.C. Return — Stream P2P</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    :root {
+      --bg: #090707;
+      --bg-radial: #1f0c0e;
+      --panel: #130e0f;
+      --card: #1a1213;
+      --border: #3a2719;
+      --border-gold: rgba(234, 179, 8, 0.38);
+      --gold: #f5c542;
+      --gold-dark: #b98316;
+      --crimson: #6e141c;
+      --crimson-bright: #991b1b;
+      --text: #f5efe6;
+      --muted: #a89984;
+      --live: #22c55e;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, var(--bg-radial) 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(110, 20, 28, 0.35), rgba(19, 14, 15, 0.96));
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      background: #1b0d0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.25);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #fff3c4 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .brand-title span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(9, 7, 7, 0.75);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #6b5f55;
+      flex-shrink: 0;
+    }
+
+    .dot.live {
+      background: var(--live);
+      box-shadow: 0 0 10px var(--live);
+    }
+
+    .dot.warn {
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card) 0%, var(--panel) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2 {
+      font-size: 0.9rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .mini-tag {
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: rgba(245, 197, 66, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: #0d090a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      background: linear-gradient(180deg, #f8d467 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: #1a0f05;
+      font-weight: 800;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: #221718;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    button.secondary:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #2b1d1e;
+    }
+
+    button.danger {
+      background: linear-gradient(180deg, #ef4444 0%, var(--danger) 100%);
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050404;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle, rgba(110, 20, 28, 0.22) 0%, rgba(5, 4, 4, 0.92) 70%);
+      pointer-events: none;
+    }
+
+    .placeholder img {
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      border: 2px solid var(--border-gold);
+      object-fit: cover;
+      opacity: 0.92;
+      box-shadow: 0 0 28px rgba(245, 197, 66, 0.22);
+    }
+
+    .placeholder p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 420px;
+    }
+
+    .audio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 7, 7, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .audio-overlay button {
+      padding: 14px 24px;
+      font-size: 1rem;
+      box-shadow: 0 0 25px rgba(245, 197, 66, 0.45);
+    }
+
+    .video-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-chip {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: #0d090a;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+
+    .stat-chip span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      accent-color: var(--gold);
+      width: 105px;
+      cursor: pointer;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .cinema-mode .controls,
+    .cinema-mode header {
+      display: none;
+    }
+
+    .cinema-mode .video-box {
+      max-height: calc(100vh - 96px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="logo.png" alt="Cuzin F.C." onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="logo-fallback hidden">CFC</div>
+        </div>
+        <div class="brand-title">
+          <h1>Cuzin F.C. Return</h1>
+          <span>Transmissão P2P • Baixa Latência</span>
+        </div>
+      </div>
+
+      <div class="status-pill">
+        <span class="dot" id="liveDot"></span>
+        <span id="statusText">Pronto pra abrir a tela</span>
+      </div>
+    </header>
+
+    <div class="controls" id="controlPanels">
+      <div class="card">
+        <div class="card-header">
+          <h2>1. Transmitir minha tela</h2>
+          <div class="mini-tag" id="viewerBadge">Assistindo: 0</div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label for="resSelect">Resolução</label>
+            <select id="resSelect">
+              <option value="1080" selected>1080p Full HD</option>
+              <option value="720">720p HD</option>
+              <option value="480">480p Leve</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fpsSelect">FPS</label>
+            <select id="fpsSelect">
+              <option value="60" selected>60 FPS (Liso)</option>
+              <option value="30">30 FPS (Estável)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bitrateSelect">Qualidade / Bitrate</label>
+            <select id="bitrateSelect">
+              <option value="auto" selected>Automático (Recomendado)</option>
+              <option value="14000000">14 Mbps (Extremo)</option>
+              <option value="10000000">10 Mbps (Alto)</option>
+              <option value="6000000">6 Mbps (Médio)</option>
+              <option value="3000000">3 Mbps (Leve)</option>
+              <option value="1500000">1.5 Mbps (Ultra Leve)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="btnStart">Compartilhar Tela</button>
+          <button id="btnCopy" class="secondary" disabled>Copiar Link da Sala</button>
+          <button id="btnStop" class="danger hidden">Encerrar Live</button>
+        </div>
+
+        <div class="hint">
+          Dica: tu pode trocar a resolução, FPS ou bitrate até no meio da transmissão que já aplica na hora sem derrubar ninguém
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>2. Assistir tela de alguém</h2>
+          <div class="mini-tag">Sem cadastro</div>
+        </div>
+
+        <div class="field">
+          <label for="roomInput">Link ou código da sala</label>
+          <div class="row">
+            <input type="text" id="roomInput" placeholder="Cole o link inteiro ou o código da sala" style="flex:1;" />
+            <button id="btnJoin">Entrar</button>
+          </div>
+        </div>
+
+        <div class="hint">
+          Se tu clicou no link que mandaram no chat, o site já entra na sala sozinho sem precisar digitar nada
+        </div>
+      </div>
+    </div>
+
+    <div class="video-box" id="videoContainer">
+      <div class="placeholder" id="placeholder">
+        <img src="logo.png" alt="Escudo Cuzin F.C." onerror="this.style.display='none'" />
+        <p id="placeholderText">Nenhuma tela aberta ainda — clica em Compartilhar Tela ou entra numa sala aí em cima</p>
+      </div>
+
+      <div class="audio-overlay hidden" id="audioOverlay">
+        <button id="btnUnmuteOverlay">Clicar pra liberar o som da live</button>
+      </div>
+
+      <video id="screenVideo" autoplay playsinline></video>
+    </div>
+
+    <div class="video-bar">
+      <div class="telemetry">
+        <div class="stat-chip">Sinal: <span id="statRes">Aguardando</span></div>
+        <div class="stat-chip">FPS real: <span id="statFps">--</span></div>
+        <div class="stat-chip">Delay: <span id="statPing">--</span></div>
+      </div>
+
+      <div class="row">
+        <div class="volume-wrap">
+          <button id="btnMute" class="secondary" style="padding:7px 11px;">Som</button>
+          <input type="range" id="volRange" min="0" max="1" step="0.05" value="1" />
+        </div>
+        <button id="btnPip" class="secondary">Flutuante</button>
+        <button id="btnCinema" class="secondary">Modo Cinema</button>
+        <button id="btnFullscreen" class="secondary">Tela Cheia</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const iceConfig = {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" },
+        { urls: "stun:stun2.l.google.com:19302" },
+        { urls: "stun:stun.cloudflare.com:3478" }
+      ],
+      iceCandidatePoolSize: 6
+    };
+
+    const resMap = {
+      "1080": { width: 1920, height: 1080 },
+      "720": { width: 1280, height: 720 },
+      "480": { width: 854, height: 480 }
+    };
+
+    const statusText = document.getElementById("statusText");
+    const liveDot = document.getElementById("liveDot");
+    const viewerBadge = document.getElementById("viewerBadge");
+    const resSelect = document.getElementById("resSelect");
+    const fpsSelect = document.getElementById("fpsSelect");
+    const bitrateSelect = document.getElementById("bitrateSelect");
+    const btnStart = document.getElementById("btnStart");
+    const btnCopy = document.getElementById("btnCopy");
+    const btnStop = document.getElementById("btnStop");
+    const btnJoin = document.getElementById("btnJoin");
+    const roomInput = document.getElementById("roomInput");
+    const videoEl = document.getElementById("screenVideo");
+    const placeholder = document.getElementById("placeholder");
+    const placeholderText = document.getElementById("placeholderText");
+    const audioOverlay = document.getElementById("audioOverlay");
+    const btnUnmuteOverlay = document.getElementById("btnUnmuteOverlay");
+    const statRes = document.getElementById("statRes");
+    const statFps = document.getElementById("statFps");
+    const statPing = document.getElementById("statPing");
+    const volRange = document.getElementById("volRange");
+    const btnMute = document.getElementById("btnMute");
+    const btnPip = document.getElementById("btnPip");
+    const btnCinema = document.getElementById("btnCinema");
+    const btnFullscreen = document.getElementById("btnFullscreen");
+
+    let peer = null;
+    let localStream = null;
+    let currentRoomId = null;
+    let activeViewers = new Map();
+    let activeViewerCall = null;
+    let activeViewerConn = null;
+    let pingTimer = null;
+    let statsTimer = null;
+    let isHost = false;
+
+    function setStatus(msg, state = "idle") {
+      statusText.textContent = msg;
+      liveDot.classList.remove("live", "warn");
+      if (state === "live") liveDot.classList.add("live");
+      if (state === "warn") liveDot.classList.add("warn");
+    }
+
+    function updateViewerCount() {
+      viewerBadge.textContent = "Assistindo: " + activeViewers.size;
+    }
+
+    function generateRoomId() {
+      const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+      let code = "cuzinfc-";
+      for (let i = 0; i < 6; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    function getTargetBitrate() {
+      if (bitrateSelect.value !== "auto") {
+        return parseInt(bitrateSelect.value, 10);
+      }
+      const res = resSelect.value;
+      const fps = parseInt(fpsSelect.value, 10);
+      if (res === "1080") return fps >= 60 ? 10000000 : 6000000;
+      if (res === "720") return fps >= 60 ? 6000000 : 3500000;
+      return fps >= 60 ? 3000000 : 1800000;
+    }
+
+    function getCaptureConstraints() {
+      const dim = resMap[resSelect.value];
+      const fps = parseInt(fpsSelect.value, 10);
+      return {
+        video: {
+          width: { ideal: dim.width, max: dim.width },
+          height: { ideal: dim.height, max: dim.height },
+          frameRate: { ideal: fps, max: fps }
+        },
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          channelCount: 2,
+          sampleRate: 48000
+        }
+      };
+    }
+
+    function enhanceSdp(sdp) {
+      return sdp.replace(/a=fmtp:111 (.*)\r\n/g, (match, params) => {
+        if (params.includes("stereo=1")) return match;
+        return "a=fmtp:111 " + params + ";stereo=1;sprop-stereo=1;maxaveragebitrate=192000;useinbandfec=1\r\n";
+      });
+    }
+
+    async function tunePeerConnection(pc) {
+      if (!pc) return;
+      const maxBitrate = getTargetBitrate();
+      const maxFramerate = parseInt(fpsSelect.value, 10);
+
+      for (const sender of pc.getSenders()) {
+        if (sender.track && sender.track.kind === "video") {
+          try {
+            const params = sender.getParameters();
+            if (!params.encodings || params.encodings.length === 0) {
+              params.encodings = [{}];
+            }
+            params.encodings[0].maxBitrate = maxBitrate;
+            params.encodings[0].maxFramerate = maxFramerate;
+            params.degradationPreference = "maintain-framerate";
+            await sender.setParameters(params);
+          } catch (e) {
+            console.warn("Ajuste de bitrate ignorado:", e);
+          }
+        }
+      }
+    }
+
+    async function applyLiveQualityChanges() {
+      if (!isHost || !localStream) return;
+      const dim = resMap[resSelect.value];
+      const fps = parseInt(fpsSelect.value, 10);
+      const videoTrack = localStream.getVideoTracks()[0];
+
+      if (videoTrack) {
+        try {
+          await videoTrack.applyConstraints({
+            width: { ideal: dim.width, max: dim.width },
+            height: { ideal: dim.height, max: dim.height },
+            frameRate: { ideal: fps, max: fps }
+          });
+        } catch (e) {
+          console.warn("Navegador manteve a resolução atual:", e);
+        }
+      }
+
+      for (const viewer of activeViewers.values()) {
+        if (viewer.call && viewer.call.peerConnection) {
+          await tunePeerConnection(viewer.call.peerConnection);
+        }
+      }
+      setStatus("Ao vivo em " + resSelect.value + "p " + fps + "fps", "live");
+    }
+
+    resSelect.addEventListener("change", applyLiveQualityChanges);
+    fpsSelect.addEventListener("change", applyLiveQualityChanges);
+    bitrateSelect.addEventListener("change", applyLiveQualityChanges);
+
+    function startStatsMonitor(getPcFn) {
+      clearInterval(statsTimer);
+      statsTimer = setInterval(async () => {
+        if (videoEl.videoWidth && videoEl.videoHeight) {
+          statRes.textContent = videoEl.videoWidth + "x" + videoEl.videoHeight;
+        }
+        const pc = getPcFn();
+        if (!pc) {
+          if (isHost && localStream) {
+            const settings = localStream.getVideoTracks()[0]?.getSettings();
+            if (settings && settings.frameRate) {
+              statFps.textContent = Math.round(settings.frameRate) + " fps";
+            }
+          }
+          return;
+        }
+        try {
+          const stats = await pc.getStats();
+          stats.forEach((report) => {
+            if (report.type === "inbound-rtp" && report.kind === "video") {
+              if (report.framesPerSecond) {
+                statFps.textContent = Math.round(report.framesPerSecond) + " fps";
+              }
+              if (report.frameWidth && report.frameHeight) {
+                statRes.textContent = report.frameWidth + "x" + report.frameHeight;
+              }
+            }
+            if (isHost && report.type === "outbound-rtp" && report.kind === "video") {
+              if (report.framesPerSecond) {
+                statFps.textContent = Math.round(report.framesPerSecond) + " fps";
+              }
+            }
+          });
+        } catch (e) {}
+      }, 1200);
+    }
+
+    btnStart.addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        alert("Abre o site num link HTTPS (Netlify Drop ou GitHub Pages) porque o navegador bloqueia captura abrindo direto da pasta");
+        return;
+      }
+
+      stopEverything(false);
+
+      try {
+        localStream = await navigator.mediaDevices.getDisplayMedia(getCaptureConstraints());
+        const videoTrack = localStream.getVideoTracks()[0];
+        if (videoTrack && "contentHint" in videoTrack) {
+          videoTrack.contentHint = "motion";
+        }
+
+        isHost = true;
+        videoEl.srcObject = localStream;
+        videoEl.muted = true;
+        placeholder.classList.add("hidden");
+        audioOverlay.classList.add("hidden");
+        statPing.textContent = "Host (0 ms)";
+
+        currentRoomId = generateRoomId();
+        setStatus("Criando sala " + currentRoomId + "...", "warn");
+
+        peer = new Peer(currentRoomId, { config: iceConfig });
+
+        peer.on("open", (id) => {
+          setStatus("Ao vivo em " + resSelect.value + "p " + fpsSelect.value + "fps (" + id + ")", "live");
+          btnStart.classList.add("hidden");
+          btnStop.classList.remove("hidden");
+          btnCopy.disabled = false;
+          startStatsMonitor(() => {
+            const first = activeViewers.values().next().value;
+            return first && first.call ? first.call.peerConnection : null;
+          });
+        });
+
+        peer.on("connection", (conn) => {
+          let called = false;
+
+          const sendStream = () => {
+            if (called || !localStream || !peer) return;
+            called = true;
+
+            const call = peer.call(conn.peer, localStream, { sdpTransform: enhanceSdp });
+            activeViewers.set(conn.peer, { conn, call });
+            updateViewerCount();
+
+            if (call && call.peerConnection) {
+              const pc = call.peerConnection;
+              pc.addEventListener("iceconnectionstatechange", () => {
+                if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") {
+                  tunePeerConnection(pc);
+                }
+                if (pc.iceConnectionState === "failed" || pc.iceConnectionState === "closed") {
+                  activeViewers.delete(conn.peer);
+                  updateViewerCount();
+                }
+              });
+              setTimeout(() => tunePeerConnection(pc), 1000);
+            }
+
+            call.on("close", () => {
+              activeViewers.delete(conn.peer);
+              updateViewerCount();
+            });
+          };
+
+          conn.on("open", sendStream);
+          if (conn.open) sendStream();
+
+          conn.on("data", (data) => {
+            if (data && data.type === "ping") {
+              conn.send({ type: "pong", ts: data.ts });
+            }
+          });
+
+          conn.on("close", () => {
+            const v = activeViewers.get(conn.peer);
+            if (v && v.call) v.call.close();
+            activeViewers.delete(conn.peer);
+            updateViewerCount();
+          });
+        });
+
+        peer.on("error", (err) => {
+          setStatus("Erro de conexão: " + err.type, "warn");
+        });
+
+        videoTrack.onended = () => stopEverything(true);
+      } catch (err) {
+        setStatus("Compartilhamento cancelado", "idle");
+      }
+    });
+
+    function stopEverything(showMsg = true) {
+      clearInterval(pingTimer);
+      clearInterval(statsTimer);
+      isHost = false;
+
+      if (localStream) {
+        localStream.getTracks().forEach((t) => t.stop());
+        localStream = null;
+      }
+
+      activeViewers.forEach((v) => {
+        try { v.call.close(); } catch (e) {}
+        try { v.conn.close(); } catch (e) {}
+      });
+      activeViewers.clear();
+      updateViewerCount();
+
+      if (activeViewerCall) {
+        try { activeViewerCall.close(); } catch (e) {}
+        activeViewerCall = null;
+      }
+      if (activeViewerConn) {
+        try { activeViewerConn.close(); } catch (e) {}
+        activeViewerConn = null;
+      }
+      if (peer) {
+        try { peer.destroy(); } catch (e) {}
+        peer = null;
+      }
+
+      currentRoomId = null;
+      videoEl.srcObject = null;
+      placeholder.classList.remove("hidden");
+      audioOverlay.classList.add("hidden");
+      btnStart.classList.remove("hidden");
+      btnStop.classList.add("hidden");
+      btnCopy.disabled = true;
+      statRes.textContent = "Aguardando";
+      statFps.textContent = "--";
+      statPing.textContent = "--";
+
+      if (showMsg) {
+        setStatus("Transmissão encerrada", "idle");
+      }
+    }
+
+    btnStop.addEventListener("click", () => stopEverything(true));
+
+    btnCopy.addEventListener("click", async () => {
+      if (!currentRoomId) return;
+      const baseUrl = window.location.href.split("#")[0];
+      const inviteUrl = baseUrl + "#sala=" + currentRoomId;
+      await navigator.clipboard.writeText(inviteUrl);
+      const oldText = btnCopy.textContent;
+      btnCopy.textContent = "Link Copiado";
+      setTimeout(() => (btnCopy.textContent = oldText), 2000);
+    });
+
+    function extractRoomCode(raw) {
+      const cleaned = raw.trim();
+      if (cleaned.includes("#sala=")) {
+        return cleaned.split("#sala=")[1].trim();
+      }
+      return cleaned;
+    }
+
+    function joinRoom(rawInput) {
+      const targetId = extractRoomCode(rawInput);
+      if (!targetId) return;
+
+      stopEverything(false);
+      setStatus("Conectando na sala " + targetId + "...", "warn");
+      placeholderText.textContent = "Puxando sinal da sala " + targetId + "...";
+
+      peer = new Peer({ config: iceConfig });
+
+      peer.on("open", () => {
+        const conn = peer.connect(targetId, { reliable: true });
+        activeViewerConn = conn;
+
+        conn.on("open", () => {
+          setStatus("Conectado, aguardando vídeo...", "warn");
+          clearInterval(pingTimer);
+          pingTimer = setInterval(() => {
+            if (conn.open) {
+              conn.send({ type: "ping", ts: Date.now() });
+            }
+          }, 2000);
+        });
+
+        conn.on("data", (data) => {
+          if (data && data.type === "pong" && data.ts) {
+            const rtt = Math.max(1, Math.round((Date.now() - data.ts) / 2));
+            statPing.textContent = rtt + " ms";
+          }
+        });
+
+        conn.on("close", () => {
+          setStatus("O host fechou a transmissão", "idle");
+          placeholderText.textContent = "A transmissão foi encerrada pelo host";
+          placeholder.classList.remove("hidden");
+          clearInterval(pingTimer);
+        });
+      });
+
+      peer.on("call", (call) => {
+        activeViewerCall = call;
+        call.answer();
+
+        call.on("stream", (remoteStream) => {
+          videoEl.srcObject = remoteStream;
+          videoEl.muted = false;
+          videoEl.volume = parseFloat(volRange.value);
+          placeholder.classList.add("hidden");
+          setStatus("Assistindo ao vivo", "live");
+
+          if (call.peerConnection) {
+            call.peerConnection.getReceivers().forEach((receiver) => {
+              if ("playoutDelayHint" in receiver) {
+                receiver.playoutDelayHint = 0;
+              }
+            });
+          }
+
+          videoEl.play().catch(() => {
+            videoEl.muted = true;
+            videoEl.play().catch(() => {});
+            audioOverlay.classList.remove("hidden");
+          });
+
+          startStatsMonitor(() => call.peerConnection);
+        });
+
+        call.on("close", () => {
+          setStatus("Transmissão encerrada", "idle");
+          placeholder.classList.remove("hidden");
+          audioOverlay.classList.add("hidden");
+        });
+      });
+
+      peer.on("error", (err) => {
+        setStatus("Não deu pra conectar (" + err.type + ")", "warn");
+        placeholderText.textContent = "Sala não encontrada ou conexão bloqueada — confere o link ou tenta de novo";
+      });
+    }
+
+    btnJoin.addEventListener("click", () => joinRoom(roomInput.value));
+    roomInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") joinRoom(roomInput.value);
+    });
+
+    btnUnmuteOverlay.addEventListener("click", () => {
+      videoEl.muted = false;
+      videoEl.volume = parseFloat(volRange.value);
+      videoEl.play().catch(() => {});
+      audioOverlay.classList.add("hidden");
+      btnMute.textContent = "Som";
+    });
+
+    volRange.addEventListener("input", (e) => {
+      const val = parseFloat(e.target.value);
+      videoEl.volume = val;
+      if (val > 0 && videoEl.muted) {
+        videoEl.muted = false;
+        btnMute.textContent = "Som";
+      }
+    });
+
+    btnMute.addEventListener("click", () => {
+      videoEl.muted = !videoEl.muted;
+      btnMute.textContent = videoEl.muted ? "Mudo" : "Som";
+    });
+
+    btnPip.addEventListener("click", async () => {
+      try {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (videoEl.readyState >= 2) {
+          await videoEl.requestPictureInPicture();
+        }
+      } catch (e) {}
+    });
+
+    btnCinema.addEventListener("click", () => {
+      document.body.classList.toggle("cinema-mode");
+      const active = document.body.classList.contains("cinema-mode");
+      btnCinema.textContent = active ? "Sair Cinema" : "Modo Cinema";
+    });
+
+    btnFullscreen.addEventListener("click", () => {
+      const box = document.getElementById("videoContainer");
+      if (!document.fullscreenElement) {
+        box.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    window.addEventListener("load", () => {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith("#sala=")) {
+        const roomId = hash.replace("#sala=", "");
+        roomInput.value = roomId;
+        joinRoom(roomId);
+      }
+    });
+  </script>
+</body>
+</html>
