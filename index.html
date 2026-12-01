@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cuzin F.C. Return — Sala de Transmissão</title>
+  <title>Cuzin F.C. Return — Transmissão P2P</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
@@ -12,12 +12,10 @@
       --bg-radial: #240c0f;
       --panel: #130e0f;
       --card: #1a1213;
-      --card-soft: #150f10;
       --border: #3a2719;
       --border-gold: rgba(245, 197, 66, 0.38);
       --gold: #f5c542;
       --gold-dark: #b98316;
-      --crimson: #6e141c;
       --text: #f5efe6;
       --muted: #a89984;
       --live: #22c55e;
@@ -45,40 +43,40 @@
 
     .container {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1340px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* TELA INICIAL (LOBBY) */
+    /* LOBBY (DESKTOP E MOBILE) */
     .lobby-wrap {
       width: 100%;
       min-height: calc(100dvh - 28px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 8px;
     }
 
     .lobby-card {
       width: 100%;
-      max-width: 440px;
-      background: linear-gradient(180deg, rgba(110, 20, 28, 0.28) 0%, var(--panel) 45%, #0d090a 100%);
+      max-width: 430px;
+      background: linear-gradient(180deg, rgba(110, 20, 28, 0.3) 0%, var(--panel) 45%, #0d090a 100%);
       border: 1px solid var(--border-gold);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 28px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78);
       text-align: center;
     }
 
     .lobby-logo {
-      width: 116px;
-      height: 116px;
+      width: 112px;
+      height: 112px;
       border-radius: 22px;
       border: 2px solid var(--gold);
       overflow: hidden;
@@ -86,7 +84,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 32px rgba(245, 197, 66, 0.3);
+      box-shadow: 0 0 32px rgba(245, 197, 66, 0.28);
     }
 
     .lobby-logo img {
@@ -95,14 +93,14 @@
       object-fit: cover;
     }
 
-    .lobby-fallback {
-      font-size: 2rem;
+    .fallback-txt {
       font-weight: 900;
       color: var(--gold);
+      font-size: 1.8rem;
     }
 
     .lobby-title h1 {
-      font-size: 1.55rem;
+      font-size: 1.52rem;
       font-weight: 900;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -112,10 +110,10 @@
     }
 
     .lobby-title p {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-top: 4px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
@@ -130,11 +128,11 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -146,11 +144,10 @@
       background: #0c0809;
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
       outline: none;
-      transition: border-color 0.15s;
     }
 
     input[type="text"]:focus, select:focus {
@@ -162,25 +159,21 @@
       color: #1a0f05;
       font-weight: 800;
       border: none;
-      border-radius: 11px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: transform 0.12s, filter 0.15s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-height: 44px;
+      gap: 6px;
+      min-height: 42px;
     }
 
     button:hover:not(:disabled) {
       filter: brightness(1.08);
       transform: translateY(-1px);
-    }
-
-    button:active:not(:disabled) {
-      transform: translateY(0);
     }
 
     button.secondary {
@@ -208,9 +201,9 @@
     }
 
     button.small {
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      min-height: 34px;
       border-radius: 8px;
     }
 
@@ -257,14 +250,8 @@
       object-fit: cover;
     }
 
-    .logo-fallback {
-      font-weight: 900;
-      color: var(--gold);
-      font-size: 1rem;
-    }
-
     .brand-title h2 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       background: linear-gradient(180deg, #fff3c4 0%, var(--gold) 55%, var(--gold-dark) 100%);
@@ -276,7 +263,7 @@
     .room-sub {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 2px;
@@ -311,19 +298,19 @@
       background: #0d090a;
       border: 1px solid var(--border);
       padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 0.84rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
       color: var(--gold);
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* PAINEL DE TRANSMISSÃO (HOST) */
+    /* PAINÉIS */
     .panel-box {
       background: linear-gradient(180deg, var(--card) 0%, var(--panel) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 15px 16px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -338,7 +325,7 @@
     }
 
     .panel-title {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--gold);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -346,7 +333,7 @@
     }
 
     .mini-tag {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       background: rgba(245, 197, 66, 0.08);
       border: 1px solid rgba(245, 197, 66, 0.22);
@@ -369,31 +356,20 @@
     }
 
     @media (max-width: 920px) {
-      .host-bar {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .host-buttons {
-        grid-column: 1 / -1;
-        justify-content: stretch;
-      }
-      .host-buttons button {
-        flex: 1;
-      }
+      .host-bar { grid-template-columns: repeat(3, 1fr); }
+      .host-buttons { grid-column: 1 / -1; justify-content: stretch; }
+      .host-buttons button { flex: 1; }
     }
 
     @media (max-width: 520px) {
-      .host-bar {
-        grid-template-columns: 1fr 1fr;
-      }
-      .host-bar .field:last-of-type {
-        grid-column: 1 / -1;
-      }
+      .host-bar { grid-template-columns: 1fr 1fr; }
+      .host-bar .field:last-of-type { grid-column: 1 / -1; }
     }
 
-    /* LISTA DE TELAS DISPONÍVEIS E MEMBROS NA SALA */
+    /* ROSTER DE MEMBROS */
     .roster-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 10px;
     }
 
@@ -401,7 +377,7 @@
       background: #0e0a0b;
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -416,34 +392,27 @@
     .member-info {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       min-width: 0;
     }
 
     .member-name {
       font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text);
+      font-size: 0.9rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .member-state {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
-    .member-state.is-live {
-      color: #4ade80;
-      font-weight: 600;
-    }
+    .member-state.is-live { color: #4ade80; font-weight: 600; }
+    .member-state.is-inactive { color: var(--gold); }
 
-    .member-state.is-inactive {
-      color: var(--gold);
-    }
-
-    /* PALCO DE VÍDEOS ATIVOS */
+    /* PALCO DE STREAMS */
     .streams-stage {
       display: grid;
       grid-template-columns: 1fr;
@@ -455,9 +424,7 @@
     }
 
     @media (max-width: 860px) {
-      .streams-stage.multi {
-        grid-template-columns: 1fr;
-      }
+      .streams-stage.multi { grid-template-columns: 1fr; }
     }
 
     .stream-tile {
@@ -470,23 +437,35 @@
       box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
     }
 
-    .tile-header {
+    .stream-tile:fullscreen {
+      border-radius: 0;
+      border: none;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .stream-tile:fullscreen .video-wrapper {
+      flex: 1;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .tile-header, .tile-footer {
       background: #120d0e;
-      padding: 9px 14px;
+      padding: 8px 13px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      border-bottom: 1px solid var(--border);
     }
 
+    .tile-header { border-bottom: 1px solid var(--border); }
+    .tile-footer { border-top: 1px solid var(--border); }
+
     .tile-user {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--gold);
     }
 
@@ -500,9 +479,12 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: pan-y;
+      user-select: none;
     }
 
     .video-wrapper video {
@@ -510,6 +492,9 @@
       height: 100%;
       object-fit: contain;
       background: #000;
+      transform-origin: center center;
+      will-change: transform;
+      pointer-events: none;
     }
 
     .audio-unlock {
@@ -519,106 +504,91 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 5;
+      z-index: 6;
       padding: 16px;
     }
 
-    .tile-footer {
-      background: #120d0e;
-      padding: 9px 14px;
+    .controls-cluster {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
       gap: 8px;
-      border-top: 1px solid var(--border);
     }
 
-    .vol-group {
-      display: flex;
+    .zoom-box {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
+      background: #0b0809;
+      border: 1px solid var(--border);
+      padding: 2px 4px;
+      border-radius: 8px;
+    }
+
+    .zoom-box button {
+      min-height: 28px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      border-radius: 6px;
     }
 
     input[type="range"] {
       accent-color: var(--gold);
-      width: 95px;
+      width: 88px;
       cursor: pointer;
-    }
-
-    .tile-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
     }
 
     .empty-stage {
       background: linear-gradient(180deg, rgba(110, 20, 28, 0.14), rgba(10, 7, 8, 0.92));
       border: 1px dashed var(--border);
       border-radius: 14px;
-      padding: 36px 20px;
+      padding: 34px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       text-align: center;
       gap: 12px;
     }
 
     .empty-stage img {
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       border-radius: 16px;
       border: 1px solid var(--border-gold);
       object-fit: cover;
-      opacity: 0.9;
     }
 
     .empty-stage p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       max-width: 440px;
       line-height: 1.45;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     @media (max-width: 600px) {
-      body {
-        padding: 10px;
-      }
-      header {
-        padding: 10px 12px;
-      }
-      .header-actions {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .header-actions button {
-        flex: 1;
-      }
-      .tile-actions button {
-        padding: 6px 9px;
-        font-size: 0.78rem;
-      }
+      body { padding: 10px; }
+      header { padding: 10px 12px; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .header-actions button { flex: 1; }
+      .controls-cluster { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TELA INICIAL (MOBILE E DESKTOP) -->
+  <!-- TELA INICIAL (MOBILE E PC) -->
   <div class="lobby-wrap" id="lobbyView">
     <div class="lobby-card">
       <div class="lobby-logo">
         <img src="logo.png" alt="Cuzin F.C." onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-        <div class="lobby-fallback hidden">CFC</div>
+        <div class="fallback-txt hidden">CFC</div>
       </div>
 
       <div class="lobby-title">
         <h1>Cuzin F.C. Return</h1>
-        <p>Compartilhamento de Tela P2P</p>
+        <p>Telas P2P • Sem Call • 1080p 60fps</p>
       </div>
 
       <div class="lobby-form">
@@ -632,13 +602,8 @@
           <input type="text" id="fixedRoomInput" maxlength="28" value="cuzinfc" placeholder="Nome da sala fixa" />
         </div>
 
-        <button id="btnEnterRoom" style="width: 100%; font-size: 1rem; margin-top: 4px;">
-          Entrar na Sala
-        </button>
-
-        <button id="btnCopyLobbyLink" class="secondary" style="width: 100%;">
-          Copiar Link Fixo da Sala
-        </button>
+        <button id="btnEnterRoom" style="width: 100%; font-size: 1rem;">Entrar na Sala</button>
+        <button id="btnCopyLobbyLink" class="secondary" style="width: 100%;">Copiar Link Fixo da Sala</button>
       </div>
     </div>
   </div>
@@ -649,29 +614,29 @@
       <div class="brand">
         <div class="logo-wrap">
           <img src="logo.png" alt="Cuzin F.C." onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-          <div class="logo-fallback hidden">CFC</div>
+          <div class="fallback-txt hidden" style="font-size:1rem;">CFC</div>
         </div>
         <div class="brand-title">
           <h2>Cuzin F.C. Return</h2>
           <div class="room-sub">
             <span class="dot" id="connDot"></span>
-            <span id="connStatus">Conectando na sala...</span>
+            <span id="connStatus">Conectando...</span>
           </div>
         </div>
       </div>
 
       <div class="header-actions">
-        <div class="nick-pill" id="myNickBadge" title="Clique para mudar o nick">Nick</div>
-        <button id="btnCopyRoomLink" class="secondary small">Copiar Link Fixo</button>
+        <div class="nick-pill" id="myNickBadge" title="Clique para alterar nick">Nick</div>
+        <button id="btnCopyRoomLink" class="secondary small">Link Fixo</button>
         <button id="btnLeaveRoom" class="secondary small">Sair</button>
       </div>
     </header>
 
-    <!-- CONTROLE DE TRANSMISSÃO (ESCONDIDO NO MOBILE SEM SUPORTE) -->
+    <!-- CONTROLES DO TRANSMISSOR (AUTO-OCULTO NO MOBILE) -->
     <div class="panel-box" id="hostPanel">
       <div class="panel-top">
-        <div class="panel-title">Sua Transmissão de Tela</div>
-        <div class="mini-tag" id="myShareBadge">Não transmitindo</div>
+        <div class="panel-title">Sua Transmissão</div>
+        <div class="mini-tag" id="myShareBadge">Offline</div>
       </div>
 
       <div class="host-bar">
@@ -713,21 +678,21 @@
       </div>
     </div>
 
-    <!-- PESSOAS NA SALA E TELAS DISPONÍVEIS -->
+    <!-- GALERA NA SALA -->
     <div class="panel-box">
       <div class="panel-top">
-        <div class="panel-title">Galera na Sala e Telas Disponíveis</div>
+        <div class="panel-title">Galera na Sala e Telas</div>
         <div class="mini-tag" id="onlineCountBadge">1 online</div>
       </div>
       <div class="roster-grid" id="rosterGrid"></div>
     </div>
 
-    <!-- PALCO DE TRANSMISSÕES ATIVAS -->
+    <!-- PALCO DE VÍDEOS -->
     <div class="streams-stage" id="streamsStage"></div>
 
     <div class="empty-stage" id="emptyStage">
       <img src="logo.png" alt="Escudo Cuzin F.C." onerror="this.style.display='none'" />
-      <p>Nenhuma transmissão aberta na tua tela agora — clica em Compartilhar Tela ou aperta Assistir em alguém da sala</p>
+      <p>Nenhuma tela aberta na tua visualização — compartilha a tua tela ou aperta Assistir em alguém da lista acima</p>
     </div>
   </div>
 
@@ -750,15 +715,12 @@
 
     const canCaptureScreen = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
 
-    // Elementos Lobby
     const lobbyView = document.getElementById("lobbyView");
     const roomView = document.getElementById("roomView");
     const nickInput = document.getElementById("nickInput");
     const fixedRoomInput = document.getElementById("fixedRoomInput");
     const btnEnterRoom = document.getElementById("btnEnterRoom");
     const btnCopyLobbyLink = document.getElementById("btnCopyLobbyLink");
-
-    // Elementos Sala
     const connDot = document.getElementById("connDot");
     const connStatus = document.getElementById("connStatus");
     const myNickBadge = document.getElementById("myNickBadge");
@@ -778,11 +740,8 @@
     const streamsStage = document.getElementById("streamsStage");
     const emptyStage = document.getElementById("emptyStage");
 
-    if (!canCaptureScreen) {
-      hostPanel.classList.add("hidden");
-    }
+    if (!canCaptureScreen) hostPanel.classList.add("hidden");
 
-    // Estado da Sessão
     let myNick = localStorage.getItem("cfc_nick") || "";
     let roomSlug = "cuzinfc";
     let myNodeId = null;
@@ -791,28 +750,45 @@
     let anchorConn = null;
     let isAnchor = false;
     let anchorRetryTimer = null;
+    let anchorConnectTimeout = null;
     let heartbeatTimer = null;
 
-    // Estado da Minha Transmissão
     let localStream = null;
     let isSharing = false;
     let showLocalPreview = true;
-    const outgoingViewers = new Map(); // viewerId -> { call, ctrlConn }
+    const outgoingViewers = new Map();
 
-    // Estado da Sala e Telas Assistidas
-    const anchorMembers = new Map(); // usado apenas pelo Anchor: peerId -> { peerId, nick, sharing, quality, conn }
-    let roomRoster = []; // lista sincronizada de todos na sala
-    const activeWatches = new Map(); // broadcasterId -> { call, ctrlConn, tileEl, videoEl, statsTimer, pingTimer, resEl, fpsEl, pingEl }
-    const manuallyPaused = new Set(); // broadcasterIds que o usuário clicou em "Parar de ver"
+    const anchorMembers = new Map();
+    let roomRoster = [];
+    const activeWatches = new Map();
+    const manuallyPaused = new Set();
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
 
     function sanitizeSlug(raw) {
-      const clean = (raw || "cuzinfc").toLowerCase().trim().replace(/[^a-z0-9-_]/g, "");
-      return clean || "cuzinfc";
+      return (raw || "cuzinfc").toLowerCase().trim().replace(/[^a-z0-9-_]/g, "") || "cuzinfc";
     }
 
     function getFixedRoomUrl() {
-      const base = window.location.href.split("#")[0];
-      return base + "#sala=" + roomSlug;
+      const slug = sanitizeSlug(roomView.classList.contains("hidden") ? fixedRoomInput.value : roomSlug);
+      return window.location.href.split("#")[0] + "#sala=" + slug;
+    }
+
+    async function copyFixedUrl(btn) {
+      const url = getFixedRoomUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (e) {
+        prompt("Copie o link fixo da sala:", url);
+        return;
+      }
+      const old = btn.textContent;
+      btn.textContent = "Link Copiado";
+      setTimeout(() => (btn.textContent = old), 1800);
     }
 
     function setConnectionStatus(text, state = "idle") {
@@ -827,12 +803,10 @@
     }
 
     function getTargetBitrate() {
-      if (bitrateSelect.value !== "auto") {
-        return parseInt(bitrateSelect.value, 10);
-      }
+      if (bitrateSelect.value !== "auto") return parseInt(bitrateSelect.value, 10);
       const res = resSelect.value;
       const fps = parseInt(fpsSelect.value, 10);
-      if (res === "1080") return fps >= 60 ? 11000000 : 6500000;
+      if (res === "1080") return fps >= 60 ? 11500000 : 6500000;
       if (res === "720") return fps >= 60 ? 6500000 : 3800000;
       return fps >= 60 ? 3200000 : 1800000;
     }
@@ -856,11 +830,11 @@
       };
     }
 
-    // Otimização SDP para travar 60fps e áudio estéreo sem voz de chamada
-    function buildOptimizedSdp(sdp, maxBitrate, fps) {
+    // Otimização SDP: áudio estéreo real + piso de bitrate para não cair pra 30fps
+    function buildOptimizedSdp(sdp, maxBitrate) {
       const maxKbps = Math.round(maxBitrate / 1000);
-      const minKbps = Math.round(maxKbps * 0.65);
-      const startKbps = Math.round(maxKbps * 0.85);
+      const minKbps = Math.round(maxKbps * 0.7);
+      const startKbps = Math.round(maxKbps * 0.9);
 
       let out = sdp.replace(/a=fmtp:111 (.*)\r\n/g, (match, params) => {
         if (params.includes("stereo=1")) return match;
@@ -870,43 +844,39 @@
       const lines = out.split("\r\n");
       let inVideo = false;
       for (let i = 0; i < lines.length; i++) {
-        if (lines[i].startsWith("m=video")) {
-          inVideo = true;
-        } else if (lines[i].startsWith("m=")) {
-          inVideo = false;
-        } else if (inVideo && lines[i].startsWith("a=fmtp:")) {
-          if (!lines[i].includes("x-google-max-bitrate")) {
-            lines[i] += `;x-google-min-bitrate=${minKbps};x-google-start-bitrate=${startKbps};x-google-max-bitrate=${maxKbps}`;
-          }
+        if (lines[i].startsWith("m=video")) inVideo = true;
+        else if (lines[i].startsWith("m=")) inVideo = false;
+        else if (inVideo && lines[i].startsWith("a=fmtp:") && !lines[i].includes("x-google-max-bitrate")) {
+          lines[i] += `;x-google-min-bitrate=${minKbps};x-google-start-bitrate=${startKbps};x-google-max-bitrate=${maxKbps}`;
         }
       }
       return lines.join("\r\n");
     }
 
-    function preferHardwareVideoCodec(pc) {
+    // Prioriza NVENC H264 / AV1 para cravar 60fps sem gargalo de CPU
+    function preferHardwareCodec(pc) {
       try {
         if (!RTCRtpSender.getCapabilities) return;
         const caps = RTCRtpSender.getCapabilities("video");
         if (!caps || !caps.codecs) return;
-        const preferred = caps.codecs.filter((c) =>
-          c.mimeType.toLowerCase() === "video/h264" || c.mimeType.toLowerCase() === "video/av1"
-        );
-        const others = caps.codecs.filter((c) =>
-          c.mimeType.toLowerCase() !== "video/h264" && c.mimeType.toLowerCase() !== "video/av1"
-        );
-        if (preferred.length > 0) {
-          pc.getTransceivers().forEach((t) => {
-            if (t.sender && t.sender.track && t.sender.track.kind === "video" && t.setCodecPreferences) {
-              t.setCodecPreferences([...preferred, ...others]);
-            }
-          });
-        }
+        const h264 = caps.codecs.filter((c) => c.mimeType.toLowerCase() === "video/h264");
+        const av1 = caps.codecs.filter((c) => c.mimeType.toLowerCase() === "video/av1");
+        const rest = caps.codecs.filter((c) => {
+          const m = c.mimeType.toLowerCase();
+          return m !== "video/h264" && m !== "video/av1";
+        });
+        const ordered = [...h264, ...av1, ...rest];
+        pc.getTransceivers().forEach((t) => {
+          if (t.sender && t.sender.track && t.sender.track.kind === "video" && t.setCodecPreferences) {
+            t.setCodecPreferences(ordered);
+          }
+        });
       } catch (e) {}
     }
 
     async function tuneSender(pc) {
       if (!pc) return;
-      preferHardwareVideoCodec(pc);
+      preferHardwareCodec(pc);
       const maxBitrate = getTargetBitrate();
       const maxFramerate = parseInt(fpsSelect.value, 10);
 
@@ -914,11 +884,10 @@
         if (sender.track && sender.track.kind === "video") {
           try {
             const params = sender.getParameters();
-            if (!params.encodings || params.encodings.length === 0) {
-              params.encodings = [{}];
-            }
+            if (!params.encodings || params.encodings.length === 0) params.encodings = [{}];
             params.encodings[0].maxBitrate = maxBitrate;
             params.encodings[0].maxFramerate = maxFramerate;
+            params.encodings[0].scaleResolutionDownBy = 1;
             params.encodings[0].priority = "high";
             params.encodings[0].networkPriority = "high";
             params.degradationPreference = "maintain-framerate";
@@ -928,11 +897,10 @@
       }
     }
 
-    // --- LÓGICA DA SALA FIXA (ANCHOR + MESH) ---
+    /* ================= SALA FIXA (ANCHOR + MESH) ================= */
 
     function startRoomSession() {
-      const typedNick = nickInput.value.trim();
-      myNick = typedNick || ("Player-" + Math.floor(100 + Math.random() * 899));
+      myNick = nickInput.value.trim() || ("Player-" + Math.floor(100 + Math.random() * 899));
       localStorage.setItem("cfc_nick", myNick);
 
       roomSlug = sanitizeSlug(fixedRoomInput.value);
@@ -943,44 +911,31 @@
       roomView.classList.remove("hidden");
       setConnectionStatus("Entrando na sala " + roomSlug + "...", "warn");
 
-      const randomSuffix = Math.random().toString(36).substring(2, 8);
-      myNodeId = "cfc-u-" + randomSuffix;
-
+      myNodeId = "cfc-u-" + Math.random().toString(36).substring(2, 8);
       nodePeer = new Peer(myNodeId, { config: iceConfig });
 
       nodePeer.on("open", () => {
         tryClaimOrConnectAnchor();
       });
 
-      // Receber conexões diretas (ex: alguém pedindo pra assistir minha tela)
       nodePeer.on("connection", (conn) => {
         conn.on("data", (msg) => {
           if (!msg || typeof msg !== "object") return;
-
-          if (msg.type === "watch-start") {
-            handleIncomingWatchRequest(conn);
-          } else if (msg.type === "watch-stop") {
-            stopSendingToViewer(conn.peer);
-          } else if (msg.type === "ping") {
-            if (conn.open) conn.send({ type: "pong", ts: msg.ts });
-          }
+          if (msg.type === "watch-start") handleIncomingWatchRequest(conn);
+          else if (msg.type === "watch-stop") stopSendingToViewer(conn.peer);
+          else if (msg.type === "ping" && conn.open) conn.send({ type: "pong", ts: msg.ts });
         });
-
-        conn.on("close", () => {
-          stopSendingToViewer(conn.peer);
-        });
+        conn.on("close", () => stopSendingToViewer(conn.peer));
       });
 
-      // Receber fluxo de vídeo de alguém que eu pedi pra assistir
       nodePeer.on("call", (call) => {
         const broadcasterId = call.peer;
-        const watchEntry = activeWatches.get(broadcasterId);
-        if (!watchEntry) {
+        const entry = activeWatches.get(broadcasterId);
+        if (!entry) {
           call.close();
           return;
         }
-
-        watchEntry.call = call;
+        entry.call = call;
         call.answer();
 
         call.on("stream", (remoteStream) => {
@@ -994,17 +949,19 @@
       });
 
       nodePeer.on("error", (err) => {
-        setConnectionStatus("Oscilação de rede (" + err.type + ")", "warn");
+        if (err.type !== "peer-unavailable") {
+          setConnectionStatus("Oscilação (" + err.type + ")", "warn");
+        }
       });
 
       clearInterval(heartbeatTimer);
-      heartbeatTimer = setInterval(() => {
-        sendPresenceToAnchor();
-      }, 4000);
+      heartbeatTimer = setInterval(sendPresenceToAnchor, 4000);
     }
 
     function tryClaimOrConnectAnchor() {
       if (!nodePeer || nodePeer.destroyed) return;
+      clearTimeout(anchorRetryTimer);
+      clearTimeout(anchorConnectTimeout);
       const anchorId = "cfc-anchor-" + roomSlug;
 
       if (anchorPeer && !anchorPeer.destroyed) {
@@ -1017,13 +974,13 @@
         isAnchor = true;
         anchorMembers.clear();
         setConnectionStatus("Sala fixa: " + roomSlug, "live");
-        connectToAnchorNode(anchorId);
+        syncSelfOnAnchor();
       });
 
       anchorPeer.on("connection", (conn) => {
         conn.on("data", (msg) => {
           if (!msg || typeof msg !== "object") return;
-          if (msg.type === "hello" || msg.type === "presence") {
+          if (msg.type === "presence") {
             anchorMembers.set(msg.peerId, {
               peerId: msg.peerId,
               nick: msg.nick,
@@ -1037,9 +994,7 @@
 
         conn.on("close", () => {
           for (const [pid, info] of anchorMembers.entries()) {
-            if (info.conn === conn) {
-              anchorMembers.delete(pid);
-            }
+            if (info.conn === conn) anchorMembers.delete(pid);
           }
           broadcastRosterFromAnchor();
         });
@@ -1055,6 +1010,18 @@
       });
     }
 
+    function syncSelfOnAnchor() {
+      if (!isAnchor || !myNodeId) return;
+      anchorMembers.set(myNodeId, {
+        peerId: myNodeId,
+        nick: myNick,
+        sharing: isSharing,
+        quality: isSharing ? getQualityLabel() : "",
+        conn: null
+      });
+      broadcastRosterFromAnchor();
+    }
+
     function broadcastRosterFromAnchor() {
       if (!isAnchor) return;
       const cleanList = Array.from(anchorMembers.values()).map((m) => ({
@@ -1064,6 +1031,7 @@
         quality: m.quality
       }));
 
+      handleRosterUpdate(cleanList);
       anchorMembers.forEach((m) => {
         if (m.conn && m.conn.open) {
           m.conn.send({ type: "roster", members: cleanList });
@@ -1079,14 +1047,21 @@
 
       anchorConn = nodePeer.connect(anchorId, { reliable: true });
 
+      clearTimeout(anchorConnectTimeout);
+      anchorConnectTimeout = setTimeout(() => {
+        if (!anchorConn || !anchorConn.open) {
+          tryClaimOrConnectAnchor();
+        }
+      }, 4500);
+
       anchorConn.on("open", () => {
+        clearTimeout(anchorConnectTimeout);
         setConnectionStatus("Sala fixa: " + roomSlug, "live");
         sendPresenceToAnchor();
       });
 
       anchorConn.on("data", (msg) => {
-        if (!msg || typeof msg !== "object") return;
-        if (msg.type === "roster" && Array.isArray(msg.members)) {
+        if (msg && msg.type === "roster" && Array.isArray(msg.members)) {
           handleRosterUpdate(msg.members);
         }
       });
@@ -1095,15 +1070,18 @@
         if (!nodePeer || nodePeer.destroyed) return;
         setConnectionStatus("Reconectando sala...", "warn");
         clearTimeout(anchorRetryTimer);
-        const jitter = 250 + Math.floor(Math.random() * 750);
-        anchorRetryTimer = setTimeout(() => {
-          tryClaimOrConnectAnchor();
-        }, jitter);
+        const jitter = 300 + Math.floor(Math.random() * 800);
+        anchorRetryTimer = setTimeout(tryClaimOrConnectAnchor, jitter);
       });
     }
 
     function sendPresenceToAnchor() {
-      if (anchorConn && anchorConn.open && myNodeId) {
+      if (!myNodeId) return;
+      if (isAnchor) {
+        syncSelfOnAnchor();
+        return;
+      }
+      if (anchorConn && anchorConn.open) {
         anchorConn.send({
           type: "presence",
           peerId: myNodeId,
@@ -1116,12 +1094,11 @@
 
     function handleRosterUpdate(members) {
       roomRoster = members;
-      onlineCountBadge.textContent = members.length + (members.length === 1 ? " online" : " online");
+      onlineCountBadge.textContent = members.length + " online";
 
       const activeIds = new Set(members.map((m) => m.peerId));
       const sharingIds = new Set(members.filter((m) => m.sharing).map((m) => m.peerId));
 
-      // Fechar streams de quem saiu ou encerrou transmissão
       for (const watchedId of Array.from(activeWatches.keys())) {
         if (!activeIds.has(watchedId) || !sharingIds.has(watchedId)) {
           removeWatch(watchedId, false);
@@ -1130,19 +1107,13 @@
       }
 
       for (const pausedId of Array.from(manuallyPaused)) {
-        if (!sharingIds.has(pausedId)) {
-          manuallyPaused.delete(pausedId);
-        }
+        if (!sharingIds.has(pausedId)) manuallyPaused.delete(pausedId);
       }
 
-      // Auto-conectar na primeira tela disponível apenas se não estiver assistindo nada ainda
+      // Abre automaticamente só a primeira tela se ainda não estiver vendo nenhuma
       if (activeWatches.size === 0) {
-        const firstAvailable = members.find(
-          (m) => m.peerId !== myNodeId && m.sharing && !manuallyPaused.has(m.peerId)
-        );
-        if (firstAvailable) {
-          startWatching(firstAvailable.peerId);
-        }
+        const first = members.find((m) => m.peerId !== myNodeId && m.sharing && !manuallyPaused.has(m.peerId));
+        if (first) startWatching(first.peerId);
       }
 
       renderRoster();
@@ -1151,91 +1122,86 @@
 
     function renderRoster() {
       rosterGrid.innerHTML = "";
-
       const list = roomRoster.length > 0
         ? roomRoster
         : [{ peerId: myNodeId, nick: myNick, sharing: isSharing, quality: getQualityLabel() }];
 
-      list.forEach((member) => {
-        const isMe = member.peerId === myNodeId;
+      list.forEach((m) => {
+        const isMe = m.peerId === myNodeId;
         const card = document.createElement("div");
-        card.className = "member-card" + (member.sharing ? " sharing" : "");
+        card.className = "member-card" + (m.sharing ? " sharing" : "");
 
         const info = document.createElement("div");
         info.className = "member-info";
 
         const nameEl = document.createElement("div");
         nameEl.className = "member-name";
-        nameEl.textContent = member.nick + (isMe ? " (Você)" : "");
+        nameEl.textContent = m.nick + (isMe ? " (Você)" : "");
 
         const stateEl = document.createElement("div");
         stateEl.className = "member-state";
 
-        if (member.sharing) {
+        if (m.sharing) {
           if (isMe) {
-            stateEl.textContent = "Transmitindo • " + (member.quality || getQualityLabel());
+            stateEl.textContent = "Transmitindo • " + (m.quality || getQualityLabel());
             stateEl.classList.add("is-live");
-          } else if (activeWatches.has(member.peerId)) {
-            stateEl.textContent = "Assistindo agora • " + member.quality;
+          } else if (activeWatches.has(m.peerId)) {
+            stateEl.textContent = "Assistindo • " + m.quality;
             stateEl.classList.add("is-live");
           } else {
-            stateEl.textContent = "Inativa • " + member.quality;
+            stateEl.textContent = "Inativa • " + m.quality;
             stateEl.classList.add("is-inactive");
           }
         } else {
-          stateEl.textContent = "Na sala (sem tela)";
+          stateEl.textContent = "Na sala";
         }
 
         info.appendChild(nameEl);
         info.appendChild(stateEl);
         card.appendChild(info);
 
-        if (member.sharing && !isMe) {
-          const actionBtn = document.createElement("button");
-          actionBtn.className = "small";
-          if (activeWatches.has(member.peerId)) {
-            actionBtn.classList.add("secondary");
-            actionBtn.textContent = "Parar de ver";
-            actionBtn.onclick = () => {
-              manuallyPaused.add(member.peerId);
-              removeWatch(member.peerId, true);
+        if (m.sharing && !isMe) {
+          const btn = document.createElement("button");
+          btn.className = "small";
+          if (activeWatches.has(m.peerId)) {
+            btn.classList.add("secondary");
+            btn.textContent = "Parar de ver";
+            btn.onclick = () => {
+              manuallyPaused.add(m.peerId);
+              removeWatch(m.peerId, true);
               renderRoster();
             };
           } else {
-            actionBtn.classList.add("live-btn");
-            actionBtn.textContent = "Assistir";
-            actionBtn.onclick = () => {
-              manuallyPaused.delete(member.peerId);
-              startWatching(member.peerId);
+            btn.classList.add("live-btn");
+            btn.textContent = "Assistir";
+            btn.onclick = () => {
+              manuallyPaused.delete(m.peerId);
+              startWatching(m.peerId);
               renderRoster();
             };
           }
-          card.appendChild(actionBtn);
+          card.appendChild(btn);
         }
 
         rosterGrid.appendChild(card);
       });
     }
 
-    // --- TRANSMITIR MINHA TELA ---
+    /* ================= TRANSMISSÃO DE TELA ================= */
 
     btnStartShare.addEventListener("click", async () => {
       if (!canCaptureScreen) return;
-
       try {
         localStream = await navigator.mediaDevices.getDisplayMedia(getCaptureConstraints());
         const vTrack = localStream.getVideoTracks()[0];
-        if (vTrack && "contentHint" in vTrack) {
-          vTrack.contentHint = "motion";
-        }
+        if (vTrack && "contentHint" in vTrack) vTrack.contentHint = "motion";
 
         isSharing = true;
-        myShareBadge.textContent = "Ao vivo • " + getQualityLabel();
         btnStartShare.classList.add("hidden");
         btnSwitchSource.classList.remove("hidden");
         btnTogglePreview.classList.remove("hidden");
         btnStopShare.classList.remove("hidden");
-
+        updateMyViewerCountBadge();
         renderLocalPreviewTile();
         sendPresenceToAnchor();
         renderRoster();
@@ -1244,51 +1210,40 @@
       } catch (e) {}
     });
 
-    // Trocar de tela cheia pra janela específica sem derrubar ninguém
+    // Trocar de tela inteira pra janela específica sem derrubar ninguém
     btnSwitchSource.addEventListener("click", async () => {
       if (!isSharing || !localStream) return;
-
       try {
         const newStream = await navigator.mediaDevices.getDisplayMedia(getCaptureConstraints());
         const newVideoTrack = newStream.getVideoTracks()[0];
         const newAudioTrack = newStream.getAudioTracks()[0] || null;
-
-        if (newVideoTrack && "contentHint" in newVideoTrack) {
-          newVideoTrack.contentHint = "motion";
-        }
+        if (newVideoTrack && "contentHint" in newVideoTrack) newVideoTrack.contentHint = "motion";
 
         const oldStream = localStream;
-        const hadAudioSender = oldStream.getAudioTracks().length > 0;
+        const hadAudio = oldStream.getAudioTracks().length > 0;
         localStream = newStream;
 
-        for (const [viewerId, entry] of outgoingViewers.entries()) {
+        for (const [, entry] of outgoingViewers.entries()) {
           const pc = entry.call && entry.call.peerConnection;
           if (!pc) continue;
 
-          // Se antes não tinha áudio e agora marcou áudio, pede pro viewer renegociar rápido
-          if (!hadAudioSender && newAudioTrack && entry.ctrlConn && entry.ctrlConn.open) {
+          if (!hadAudio && newAudioTrack && entry.ctrlConn && entry.ctrlConn.open) {
             entry.ctrlConn.send({ type: "renegotiate" });
             continue;
           }
 
           const vSender = pc.getSenders().find((s) => s.track && s.track.kind === "video");
-          if (vSender && newVideoTrack) {
-            await vSender.replaceTrack(newVideoTrack);
-          }
+          if (vSender && newVideoTrack) await vSender.replaceTrack(newVideoTrack);
 
           const aSender = pc.getSenders().find((s) => s.track && s.track.kind === "audio");
-          if (aSender) {
-            await aSender.replaceTrack(newAudioTrack);
-          }
+          if (aSender) await aSender.replaceTrack(newAudioTrack);
 
           await tuneSender(pc);
         }
 
         oldStream.getTracks().forEach((t) => t.stop());
-
         const localVid = document.getElementById("localPreviewVideo");
         if (localVid) localVid.srcObject = localStream;
-
         newVideoTrack.onended = () => stopMyShare();
       } catch (e) {}
     });
@@ -1305,20 +1260,16 @@
         localStream.getTracks().forEach((t) => t.stop());
         localStream = null;
       }
-
-      for (const viewerId of Array.from(outgoingViewers.keys())) {
-        stopSendingToViewer(viewerId);
-      }
+      for (const vid of Array.from(outgoingViewers.keys())) stopSendingToViewer(vid);
 
       const oldTile = document.getElementById("tile-local-preview");
       if (oldTile) oldTile.remove();
 
-      myShareBadge.textContent = "Não transmitindo";
+      myShareBadge.textContent = "Offline";
       btnStartShare.classList.remove("hidden");
       btnSwitchSource.classList.add("hidden");
       btnTogglePreview.classList.add("hidden");
       btnStopShare.classList.add("hidden");
-
       sendPresenceToAnchor();
       renderRoster();
       updateEmptyStageVisibility();
@@ -1329,14 +1280,11 @@
     function handleIncomingWatchRequest(ctrlConn) {
       if (!isSharing || !localStream || !nodePeer) return;
       const viewerId = ctrlConn.peer;
-
       stopSendingToViewer(viewerId);
 
       const maxBitrate = getTargetBitrate();
-      const fps = parseInt(fpsSelect.value, 10);
-
       const call = nodePeer.call(viewerId, localStream, {
-        sdpTransform: (sdp) => buildOptimizedSdp(sdp, maxBitrate, fps)
+        sdpTransform: (sdp) => buildOptimizedSdp(sdp, maxBitrate)
       });
 
       outgoingViewers.set(viewerId, { call, ctrlConn });
@@ -1345,19 +1293,13 @@
       if (call && call.peerConnection) {
         const pc = call.peerConnection;
         pc.addEventListener("iceconnectionstatechange", () => {
-          if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") {
-            tuneSender(pc);
-          }
-          if (pc.iceConnectionState === "failed" || pc.iceConnectionState === "closed") {
-            stopSendingToViewer(viewerId);
-          }
+          if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") tuneSender(pc);
+          if (pc.iceConnectionState === "failed" || pc.iceConnectionState === "closed") stopSendingToViewer(viewerId);
         });
         setTimeout(() => tuneSender(pc), 900);
       }
 
-      call.on("close", () => {
-        stopSendingToViewer(viewerId);
-      });
+      call.on("close", () => stopSendingToViewer(viewerId));
     }
 
     function stopSendingToViewer(viewerId) {
@@ -1378,7 +1320,6 @@
       const dim = resMap[resSelect.value];
       const fps = parseInt(fpsSelect.value, 10);
       const vTrack = localStream.getVideoTracks()[0];
-
       if (vTrack) {
         try {
           await vTrack.applyConstraints({
@@ -1388,13 +1329,11 @@
           });
         } catch (e) {}
       }
-
       for (const entry of outgoingViewers.values()) {
-        if (entry.call && entry.call.peerConnection) {
-          await tuneSender(entry.call.peerConnection);
-        }
+        if (entry.call && entry.call.peerConnection) await tuneSender(entry.call.peerConnection);
       }
-
+      const pm = document.getElementById("localPreviewMetrics");
+      if (pm) pm.textContent = getQualityLabel() + " • Sem som local";
       updateMyViewerCountBadge();
       sendPresenceToAnchor();
       renderRoster();
@@ -1407,7 +1346,6 @@
     function renderLocalPreviewTile() {
       const existing = document.getElementById("tile-local-preview");
       if (existing) existing.remove();
-
       if (!isSharing || !localStream || !showLocalPreview) {
         updateEmptyStageVisibility();
         return;
@@ -1416,24 +1354,115 @@
       const tile = document.createElement("div");
       tile.className = "stream-tile";
       tile.id = "tile-local-preview";
-
       tile.innerHTML = `
         <div class="tile-header">
           <div class="tile-user">Sua Prévia (${escapeHtml(myNick)})</div>
-          <div class="tile-metrics">${getQualityLabel()} • Sem som local</div>
+          <div class="tile-metrics" id="localPreviewMetrics">${getQualityLabel()} • Sem som local</div>
         </div>
         <div class="video-wrapper">
           <video id="localPreviewVideo" autoplay playsinline muted></video>
         </div>
       `;
-
       streamsStage.prepend(tile);
-      const vid = document.getElementById("localPreviewVideo");
-      vid.srcObject = localStream;
+      document.getElementById("localPreviewVideo").srcObject = localStream;
       updateEmptyStageVisibility();
     }
 
-    // --- ASSISTIR TELAS DE OUTROS MEMBROS ---
+    /* ================= ASSISTIR TELAS + ZOOM E ARRASTE ================= */
+
+    function setupZoomControls(wrapEl, videoEl, btnOut, btnReset, btnIn) {
+      const z = { scale: 1, tx: 0, ty: 0, dragging: false, sx: 0, sy: 0, ox: 0, oy: 0, pDist: 0, pScale: 1 };
+
+      function apply() {
+        const maxX = Math.max(0, (wrapEl.clientWidth * (z.scale - 1)) / 2);
+        const maxY = Math.max(0, (wrapEl.clientHeight * (z.scale - 1)) / 2);
+        z.tx = Math.max(-maxX, Math.min(maxX, z.tx));
+        z.ty = Math.max(-maxY, Math.min(maxY, z.ty));
+        if (z.scale <= 1) { z.tx = 0; z.ty = 0; }
+        videoEl.style.transform = `translate(${z.tx}px, ${z.ty}px) scale(${z.scale})`;
+        btnReset.textContent = Math.round(z.scale * 100) + "%";
+        wrapEl.style.cursor = z.scale > 1 ? (z.dragging ? "grabbing" : "grab") : "default";
+        wrapEl.style.touchAction = z.scale > 1 ? "none" : "pan-y";
+      }
+
+      function setScale(next) {
+        z.scale = Math.max(1, Math.min(4, Math.round(next * 100) / 100));
+        apply();
+      }
+
+      btnIn.onclick = () => setScale(z.scale + 0.25);
+      btnOut.onclick = () => setScale(z.scale - 0.25);
+      btnReset.onclick = () => setScale(1);
+
+      wrapEl.addEventListener("dblclick", (e) => {
+        if (e.target.tagName === "BUTTON") return;
+        setScale(z.scale > 1 ? 1 : 2);
+      });
+
+      // Arrastar com mouse quando com zoom
+      wrapEl.addEventListener("mousedown", (e) => {
+        if (z.scale <= 1 || e.target.tagName === "BUTTON") return;
+        z.dragging = true;
+        z.sx = e.clientX; z.sy = e.clientY;
+        z.ox = z.tx; z.oy = z.ty;
+        apply();
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!z.dragging) return;
+        z.tx = z.ox + (e.clientX - z.sx);
+        z.ty = z.oy + (e.clientY - z.sy);
+        apply();
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!z.dragging) return;
+        z.dragging = false;
+        apply();
+      });
+
+      // Touch: arrastar com 1 dedo e pinça com 2 dedos no celular
+      wrapEl.addEventListener("touchstart", (e) => {
+        if (e.target.tagName === "BUTTON") return;
+        if (e.touches.length === 2) {
+          z.pDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          z.pScale = z.scale;
+          z.dragging = false;
+        } else if (e.touches.length === 1 && z.scale > 1) {
+          z.dragging = true;
+          z.sx = e.touches[0].clientX; z.sy = e.touches[0].clientY;
+          z.ox = z.tx; z.oy = z.ty;
+        }
+      }, { passive: true });
+
+      wrapEl.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && z.pDist > 0) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          setScale(z.pScale * (dist / z.pDist));
+        } else if (e.touches.length === 1 && z.dragging && z.scale > 1) {
+          e.preventDefault();
+          z.tx = z.ox + (e.touches[0].clientX - z.sx);
+          z.ty = z.oy + (e.touches[0].clientY - z.sy);
+          apply();
+        }
+      }, { passive: false });
+
+      wrapEl.addEventListener("touchend", () => {
+        z.dragging = false;
+        z.pDist = 0;
+        apply();
+      });
+
+      window.addEventListener("resize", apply);
+      apply();
+    }
 
     function startWatching(broadcasterId) {
       if (!nodePeer || nodePeer.destroyed || broadcasterId === myNodeId) return;
@@ -1458,14 +1487,19 @@
           <video id="video-${broadcasterId}" autoplay playsinline></video>
         </div>
         <div class="tile-footer">
-          <div class="vol-group">
+          <div class="controls-cluster">
             <button class="secondary small" id="mute-${broadcasterId}">Som</button>
             <input type="range" id="vol-${broadcasterId}" min="0" max="1" step="0.05" value="1" />
+            <div class="zoom-box" title="Zoom na tela (arraste para mover)">
+              <button class="secondary" id="zout-${broadcasterId}">-</button>
+              <button class="secondary" id="zrst-${broadcasterId}">100%</button>
+              <button class="secondary" id="zin-${broadcasterId}">+</button>
+            </div>
           </div>
-          <div class="tile-actions">
+          <div class="controls-cluster">
             <button class="secondary small" id="pip-${broadcasterId}">Flutuante</button>
             <button class="secondary small" id="fs-${broadcasterId}">Tela Cheia</button>
-            <button class="danger small" id="stopwatch-${broadcasterId}">Parar de ver</button>
+            <button class="danger small" id="stopw-${broadcasterId}">Parar de ver</button>
           </div>
         </div>
       `;
@@ -1473,14 +1507,22 @@
       streamsStage.appendChild(tile);
 
       const videoEl = document.getElementById("video-" + broadcasterId);
+      const wrapEl = document.getElementById("wrap-" + broadcasterId);
       const metricsEl = document.getElementById("metrics-" + broadcasterId);
       const unlockEl = document.getElementById("unlock-" + broadcasterId);
       const muteBtn = document.getElementById("mute-" + broadcasterId);
       const volInput = document.getElementById("vol-" + broadcasterId);
       const pipBtn = document.getElementById("pip-" + broadcasterId);
       const fsBtn = document.getElementById("fs-" + broadcasterId);
-      const stopWatchBtn = document.getElementById("stopwatch-" + broadcasterId);
-      const wrapEl = document.getElementById("wrap-" + broadcasterId);
+      const stopWatchBtn = document.getElementById("stopw-" + broadcasterId);
+
+      setupZoomControls(
+        wrapEl,
+        videoEl,
+        document.getElementById("zout-" + broadcasterId),
+        document.getElementById("zrst-" + broadcasterId),
+        document.getElementById("zin-" + broadcasterId)
+      );
 
       const ctrlConn = nodePeer.connect(broadcasterId, { reliable: true });
 
@@ -1502,17 +1544,14 @@
       ctrlConn.on("open", () => {
         ctrlConn.send({ type: "watch-start" });
         entry.pingTimer = setInterval(() => {
-          if (ctrlConn.open) {
-            ctrlConn.send({ type: "ping", ts: Date.now() });
-          }
+          if (ctrlConn.open) ctrlConn.send({ type: "ping", ts: Date.now() });
         }, 2000);
       });
 
       ctrlConn.on("data", (msg) => {
         if (!msg || typeof msg !== "object") return;
         if (msg.type === "pong" && msg.ts) {
-          const rtt = Math.max(1, Math.round((Date.now() - msg.ts) / 2));
-          entry.lastPing = rtt + " ms";
+          entry.lastPing = Math.max(1, Math.round((Date.now() - msg.ts) / 2)) + " ms";
         } else if (msg.type === "renegotiate") {
           if (entry.call) {
             try { entry.call.close(); } catch (e) {}
@@ -1551,6 +1590,140 @@
 
       pipBtn.onclick = async () => {
         try {
-          if (document.pictureInPictureElement === videoEl) {
-            await document.exitPictureInPicture();
-          } else if (videoEl
+          if (document.pictureInPictureElement === videoEl) await document.exitPictureInPicture();
+          else if (videoEl.readyState >= 2) await videoEl.requestPictureInPicture();
+        } catch (e) {}
+      };
+
+      fsBtn.onclick = () => {
+        if (document.fullscreenElement === tile) document.exitFullscreen();
+        else tile.requestFullscreen().catch(() => {});
+      };
+
+      stopWatchBtn.onclick = () => {
+        manuallyPaused.add(broadcasterId);
+        removeWatch(broadcasterId, true);
+        renderRoster();
+      };
+    }
+
+    function attachRemoteStreamToTile(broadcasterId, remoteStream, pc) {
+      const entry = activeWatches.get(broadcasterId);
+      if (!entry) return;
+
+      entry.videoEl.srcObject = remoteStream;
+      entry.videoEl.muted = false;
+      entry.videoEl.play().catch(() => {
+        entry.videoEl.muted = true;
+        entry.videoEl.play().catch(() => {});
+        entry.unlockEl.classList.remove("hidden");
+      });
+
+      if (pc) {
+        pc.getReceivers().forEach((r) => {
+          if ("playoutDelayHint" in r) r.playoutDelayHint = 0;
+          if ("jitterBufferTarget" in r) r.jitterBufferTarget = 0;
+        });
+      }
+
+      clearInterval(entry.statsTimer);
+      entry.statsTimer = setInterval(async () => {
+        let res = entry.videoEl.videoWidth ? (entry.videoEl.videoWidth + "x" + entry.videoEl.videoHeight) : "--";
+        let fps = "--";
+        if (pc) {
+          try {
+            const stats = await pc.getStats();
+            stats.forEach((rep) => {
+              if (rep.type === "inbound-rtp" && rep.kind === "video") {
+                if (rep.framesPerSecond) fps = Math.round(rep.framesPerSecond) + " fps";
+                if (rep.frameWidth && rep.frameHeight) res = rep.frameWidth + "x" + rep.frameHeight;
+              }
+            });
+          } catch (e) {}
+        }
+        entry.metricsEl.textContent = `${res} • ${fps} • ${entry.lastPing}`;
+      }, 1200);
+    }
+
+    function removeWatch(broadcasterId, notifyHost) {
+      const entry = activeWatches.get(broadcasterId);
+      if (!entry) return;
+
+      clearInterval(entry.statsTimer);
+      clearInterval(entry.pingTimer);
+
+      if (notifyHost && entry.ctrlConn && entry.ctrlConn.open) {
+        try { entry.ctrlConn.send({ type: "watch-stop" }); } catch (e) {}
+      }
+      try { if (entry.call) entry.call.close(); } catch (e) {}
+      try { if (entry.ctrlConn) entry.ctrlConn.close(); } catch (e) {}
+      if (entry.tileEl) entry.tileEl.remove();
+
+      activeWatches.delete(broadcasterId);
+      updateEmptyStageVisibility();
+    }
+
+    function updateEmptyStageVisibility() {
+      const count = streamsStage.children.length;
+      emptyStage.classList.toggle("hidden", count > 0);
+      streamsStage.classList.toggle("multi", count > 1);
+    }
+
+    function leaveRoom() {
+      stopMyShare();
+      for (const id of Array.from(activeWatches.keys())) removeWatch(id, true);
+      manuallyPaused.clear();
+      clearInterval(heartbeatTimer);
+      clearTimeout(anchorRetryTimer);
+      clearTimeout(anchorConnectTimeout);
+
+      try { if (anchorConn) anchorConn.close(); } catch (e) {}
+      try { if (anchorPeer) anchorPeer.destroy(); } catch (e) {}
+      try { if (nodePeer) nodePeer.destroy(); } catch (e) {}
+
+      anchorConn = null;
+      anchorPeer = null;
+      nodePeer = null;
+      isAnchor = false;
+      roomRoster = [];
+
+      roomView.classList.add("hidden");
+      lobbyView.classList.remove("hidden");
+    }
+
+    /* ================= EVENTOS GERAIS ================= */
+
+    btnEnterRoom.addEventListener("click", startRoomSession);
+    nickInput.addEventListener("keydown", (e) => { if (e.key === "Enter") startRoomSession(); });
+    fixedRoomInput.addEventListener("keydown", (e) => { if (e.key === "Enter") startRoomSession(); });
+
+    btnCopyLobbyLink.addEventListener("click", () => copyFixedUrl(btnCopyLobbyLink));
+    btnCopyRoomLink.addEventListener("click", () => copyFixedUrl(btnCopyRoomLink));
+    btnLeaveRoom.addEventListener("click", leaveRoom);
+
+    myNickBadge.addEventListener("click", () => {
+      const novo = prompt("Digite seu novo nickname:", myNick);
+      if (novo && novo.trim()) {
+        myNick = novo.trim().slice(0, 22);
+        localStorage.setItem("cfc_nick", myNick);
+        myNickBadge.textContent = "Nick: " + myNick;
+        sendPresenceToAnchor();
+        renderRoster();
+      }
+    });
+
+    window.addEventListener("load", () => {
+      if (myNick) nickInput.value = myNick;
+      const hash = window.location.hash;
+      if (hash && hash.startsWith("#sala=")) {
+        fixedRoomInput.value = sanitizeSlug(hash.replace("#sala=", ""));
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      try { if (anchorPeer) anchorPeer.destroy(); } catch (e) {}
+      try { if (nodePeer) nodePeer.destroy(); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
