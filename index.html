@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cuzin F.C. Return — Telas P2P</title>
   <link rel="icon" type="image/png" href="logo.png" />
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --bg:#090707; --rad:#240c0f; --panel:#130e0f; --card:#1a1213; --bd:#3a2719;
-      --bdg:rgba(245,197,66,.38); --gold:#f5c542; --gold2:#b98316;
+      --bg:#090707; --rad:#260c10; --panel:#130e0f; --card:#1a1213; --bd:#3a2719;
+      --bdg:rgba(245,197,66,.4); --gold:#f5c542; --gold2:#b98316;
       --txt:#f5efe6; --mut:#a89984; --live:#22c55e; --red:#dc2626;
     }
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -17,15 +17,16 @@
     .container { width:100%; max-width:1340px; display:flex; flex-direction:column; gap:12px; }
     .hidden { display:none !important; }
 
-    /* LOBBY MOBILE & PC */
+    /* TELA INICIAL (MOBILE E PC) */
     .lobby-wrap { width:100%; min-height:calc(100dvh - 24px); display:flex; align-items:center; justify-content:center; padding:6px; }
-    .lobby-card { width:100%; max-width:420px; background:linear-gradient(180deg,rgba(110,20,28,.32) 0%,var(--panel) 46%,#0d090a 100%); border:1px solid var(--bdg); border-radius:22px; padding:26px 20px; display:flex; flex-direction:column; align-items:center; gap:16px; box-shadow:0 20px 55px rgba(0,0,0,.78); text-align:center; }
-    .lobby-logo { width:108px; height:108px; border-radius:22px; border:2px solid var(--gold); overflow:hidden; background:#1b0d0e; display:flex; align-items:center; justify-content:center; box-shadow:0 0 30px rgba(245,197,66,.28); }
+    .lobby-card { width:100%; max-width:420px; background:linear-gradient(180deg,rgba(110,20,28,.34) 0%,var(--panel) 46%,#0d090a 100%); border:1px solid var(--bdg); border-radius:22px; padding:26px 20px; display:flex; flex-direction:column; align-items:center; gap:16px; box-shadow:0 20px 55px rgba(0,0,0,.78); text-align:center; }
+    .lobby-logo { width:110px; height:110px; border-radius:22px; border:2px solid var(--gold); overflow:hidden; background:#1b0d0e; display:flex; align-items:center; justify-content:center; box-shadow:0 0 32px rgba(245,197,66,.3); }
     .lobby-logo img, .logo-wrap img { width:100%; height:100%; object-fit:cover; }
     .fb-txt { font-weight:900; color:var(--gold); font-size:1.6rem; }
-    .lobby-title h1 { font-size:1.48rem; font-weight:900; letter-spacing:.06em; text-transform:uppercase; background:linear-gradient(180deg,#fff5cc 0%,var(--gold) 55%,var(--gold2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .lobby-title h1 { font-size:1.5rem; font-weight:900; letter-spacing:.06em; text-transform:uppercase; background:linear-gradient(180deg,#fff5cc 0%,var(--gold) 55%,var(--gold2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .lobby-title p { font-size:.78rem; color:var(--mut); margin-top:4px; letter-spacing:.1em; text-transform:uppercase; }
     .lobby-form { width:100%; display:flex; flex-direction:column; gap:12px; text-align:left; }
+    .warn-box { width:100%; font-size:.8rem; color:#fca5a5; background:rgba(220,38,38,.14); border:1px solid rgba(220,38,38,.4); border-radius:10px; padding:9px 11px; text-align:center; }
 
     .field { display:flex; flex-direction:column; gap:5px; }
     .field label { font-size:.73rem; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
@@ -41,7 +42,7 @@
     button.sm { padding:6px 10px; font-size:.78rem; min-height:34px; border-radius:8px; }
     button:disabled { opacity:.42; cursor:not-allowed; }
 
-    /* HEADER & PAINÉIS */
+    /* HEADER E PAINÉIS */
     header { background:linear-gradient(135deg,rgba(110,20,28,.35),rgba(19,14,15,.96)); border:1px solid var(--bdg); border-radius:14px; padding:11px 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
     .brand { display:flex; align-items:center; gap:10px; }
     .logo-wrap { width:44px; height:44px; border-radius:11px; border:2px solid var(--gold); overflow:hidden; background:#1b0d0e; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
@@ -72,7 +73,7 @@
     .m-st.live { color:#4ade80; font-weight:600; }
     .m-st.inact { color:var(--gold); }
 
-    /* PALCO DE VÍDEO + ZOOM */
+    /* PALCO DE VÍDEOS E ZOOM */
     .stage { display:grid; grid-template-columns:1fr; gap:13px; }
     .stage.multi { grid-template-columns:repeat(2,1fr); }
     @media (max-width:860px) { .stage.multi { grid-template-columns:1fr; } }
@@ -86,4 +87,727 @@
     .t-met { font-size:.76rem; color:var(--mut); }
     .v-wrap { position:relative; width:100%; aspect-ratio:16/9; background:#000; overflow:hidden; display:flex; align-items:center; justify-content:center; touch-action:pan-y; user-select:none; }
     .v-wrap video { width:100%; height:100%; object-fit:contain; background:#000; transform-origin:center center; will-change:transform; pointer-events:none; }
-    .a-unlock { position:absolute; inset:0; background:rgba(9
+    .a-unlock { position:absolute; inset:0; background:rgba(9,7,7,.74); display:flex; align-items:center; justify-content:center; z-index:6; padding:14px; }
+    .cluster { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    .z-box { display:inline-flex; align-items:center; gap:3px; background:#0b0809; border:1px solid var(--bd); padding:2px 4px; border-radius:8px; }
+    .z-box button { min-height:28px; padding:3px 8px; font-size:.76rem; border-radius:6px; }
+    input[type="range"] { accent-color:var(--gold); width:85px; cursor:pointer; }
+
+    .empty { background:linear-gradient(180deg,rgba(110,20,28,.14),rgba(10,7,8,.92)); border:1px dashed var(--bd); border-radius:14px; padding:32px 16px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:11px; }
+    .empty img { width:78px; height:78px; border-radius:16px; border:1px solid var(--bdg); object-fit:cover; }
+    .empty p { color:var(--mut); font-size:.88rem; max-width:430px; line-height:1.45; }
+
+    @media (max-width:600px) {
+      body { padding:9px; }
+      .h-acts { width:100%; justify-content:space-between; }
+      .h-acts button { flex:1; }
+      .cluster { width:100%; justify-content:space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOBBY CUZIN FC V2 -->
+  <div class="lobby-wrap" id="lobbyView">
+    <div class="lobby-card">
+      <div class="lobby-logo">
+        <img src="logo.png" alt="Cuzin F.C." onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+        <div class="fb-txt hidden">CFC</div>
+      </div>
+      <div class="lobby-title">
+        <h1>Cuzin F.C. Return</h1>
+        <p>Telas P2P • Sem Call • 1080p 60fps</p>
+      </div>
+      <div class="warn-box hidden" id="lobbyWarn"></div>
+      <div class="lobby-form">
+        <div class="field">
+          <label for="nickInput">Seu Nickname</label>
+          <input type="text" id="nickInput" maxlength="22" placeholder="Ex: Lucas, Pedro, Japa..." />
+        </div>
+        <div class="field">
+          <label for="fixedRoomInput">Sala Fixa</label>
+          <input type="text" id="fixedRoomInput" maxlength="28" value="cuzinfc" placeholder="Nome da sala fixa" />
+        </div>
+        <button id="btnEnterRoom" style="width:100%;font-size:.98rem;">Entrar na Sala</button>
+        <button id="btnCopyLobbyLink" class="sec" style="width:100%;">Copiar Link Fixo da Sala</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALA PRINCIPAL -->
+  <div class="container hidden" id="roomView">
+    <header>
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="logo.png" alt="Cuzin F.C." onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <div class="fb-txt hidden" style="font-size:1rem;">CFC</div>
+        </div>
+        <div>
+          <h2>Cuzin F.C. Return</h2>
+          <div class="room-sub">
+            <span class="dot" id="connDot"></span>
+            <span id="connStatus">Conectando...</span>
+          </div>
+        </div>
+      </div>
+      <div class="h-acts">
+        <div class="nick-pill" id="myNickBadge" title="Clique para alterar o nick">Nick</div>
+        <button id="btnCopyRoomLink" class="sec sm">Link Fixo</button>
+        <button id="btnLeaveRoom" class="sec sm">Sair</button>
+      </div>
+    </header>
+
+    <div class="panel" id="hostPanel">
+      <div class="p-top">
+        <div class="p-title">Sua Transmissão</div>
+        <div class="tag" id="myShareBadge">Offline</div>
+      </div>
+      <div class="host-bar">
+        <div class="field">
+          <label for="resSelect">Resolução</label>
+          <select id="resSelect">
+            <option value="1080" selected>1080p Full HD</option>
+            <option value="720">720p HD</option>
+            <option value="480">480p Leve</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fpsSelect">FPS</label>
+          <select id="fpsSelect">
+            <option value="60" selected>60 FPS Travado</option>
+            <option value="30">30 FPS Estável</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bitrateSelect">Qualidade</label>
+          <select id="bitrateSelect">
+            <option value="auto" selected>Automático</option>
+            <option value="14000000">14 Mbps (Extremo)</option>
+            <option value="10000000">10 Mbps (Alto)</option>
+            <option value="6000000">6 Mbps (Médio)</option>
+            <option value="3000000">3 Mbps (Leve)</option>
+            <option value="1500000">1.5 Mbps (Ultra Leve)</option>
+          </select>
+        </div>
+        <div class="host-btns">
+          <button id="btnStartShare">Compartilhar Tela</button>
+          <button id="btnSwitchSource" class="sec hidden">Trocar Tela / Janela</button>
+          <button id="btnTogglePreview" class="sec hidden">Ocultar Prévia</button>
+          <button id="btnStopShare" class="red hidden">Encerrar Tela</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="p-top">
+        <div class="p-title">Galera na Sala e Telas</div>
+        <div class="tag" id="onlineCountBadge">1 online</div>
+      </div>
+      <div class="roster" id="rosterGrid"></div>
+    </div>
+
+    <div class="stage" id="streamsStage"></div>
+
+    <div class="empty" id="emptyStage">
+      <img src="logo.png" alt="Escudo Cuzin F.C." onerror="this.style.display='none'" />
+      <p>Nenhuma tela aberta agora — compartilha tua tela ou aperta Assistir em alguém da lista acima</p>
+    </div>
+  </div>
+
+  <script>
+    const ICE = {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" },
+        { urls: "stun:stun.cloudflare.com:3478" }
+      ],
+      iceCandidatePoolSize: 8
+    };
+    const RES = { "1080": [1920, 1080], "720": [1280, 720], "480": [854, 480] };
+    const CAN_SHARE = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+    const $ = (id) => document.getElementById(id);
+
+    if (!CAN_SHARE) $("hostPanel").classList.add("hidden");
+
+    let myNick = localStorage.getItem("cfc_nick") || "";
+    let roomSlug = "cuzinfc";
+    let myNodeId = null, nodePeer = null, anchorPeer = null, anchorConn = null;
+    let isAnchor = false, anchorRetryTimer = null, anchorTimeout = null, hbTimer = null;
+
+    let localStream = null, isSharing = false, showPreview = true;
+    const outViewers = new Map();
+    const anchorMembers = new Map();
+    let roster = [];
+    const watches = new Map();
+    const pausedIds = new Set();
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const cleanSlug = (s) => (s || "cuzinfc").toLowerCase().trim().replace(/[^a-z0-9-_]/g, "") || "cuzinfc";
+    const qLabel = () => $("resSelect").value + "p " + $("fpsSelect").value + "fps";
+
+    function setConn(txt, st) {
+      $("connStatus").textContent = txt;
+      $("connDot").className = "dot" + (st ? " " + st : "");
+    }
+
+    function targetBitrate() {
+      const v = $("bitrateSelect").value;
+      if (v !== "auto") return parseInt(v, 10);
+      const r = $("resSelect").value, f = parseInt($("fpsSelect").value, 10);
+      if (r === "1080") return f >= 60 ? 11500000 : 6500000;
+      if (r === "720") return f >= 60 ? 6500000 : 3800000;
+      return f >= 60 ? 3200000 : 1800000;
+    }
+
+    function captureOpts() {
+      const [w, h] = RES[$("resSelect").value];
+      const f = parseInt($("fpsSelect").value, 10);
+      return {
+        video: { width: { ideal: w, max: w }, height: { ideal: h, max: h }, frameRate: { ideal: f, max: f } },
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2, sampleRate: 48000 }
+      };
+    }
+
+    function boostSdp(sdp, bps) {
+      const maxK = Math.round(bps / 1000), minK = Math.round(maxK * 0.7), startK = Math.round(maxK * 0.9);
+      let out = sdp.replace(/a=fmtp:111 (.*)\r\n/g, (m, p) => p.includes("stereo=1") ? m : `a=fmtp:111 ${p};stereo=1;sprop-stereo=1;maxaveragebitrate=192000;useinbandfec=1\r\n`);
+      let inV = false;
+      return out.split("\r\n").map((l) => {
+        if (l.startsWith("m=video")) inV = true;
+        else if (l.startsWith("m=")) inV = false;
+        else if (inV && l.startsWith("a=fmtp:") && !l.includes("x-google-max-bitrate")) {
+          return `${l};x-google-min-bitrate=${minK};x-google-start-bitrate=${startK};x-google-max-bitrate=${maxK}`;
+        }
+        return l;
+      }).join("\r\n");
+    }
+
+    async function tuneSender(pc) {
+      if (!pc) return;
+      try {
+        const caps = RTCRtpSender.getCapabilities && RTCRtpSender.getCapabilities("video");
+        if (caps && caps.codecs) {
+          const h264 = caps.codecs.filter((c) => c.mimeType.toLowerCase() === "video/h264");
+          const av1 = caps.codecs.filter((c) => c.mimeType.toLowerCase() === "video/av1");
+          const rest = caps.codecs.filter((c) => !["video/h264", "video/av1"].includes(c.mimeType.toLowerCase()));
+          pc.getTransceivers().forEach((t) => {
+            if (t.sender && t.sender.track && t.sender.track.kind === "video" && t.setCodecPreferences) {
+              t.setCodecPreferences([...h264, ...av1, ...rest]);
+            }
+          });
+        }
+      } catch (e) {}
+
+      const bps = targetBitrate(), fps = parseInt($("fpsSelect").value, 10);
+      for (const s of pc.getSenders()) {
+        if (s.track && s.track.kind === "video") {
+          try {
+            const p = s.getParameters();
+            if (!p.encodings || !p.encodings.length) p.encodings = [{}];
+            p.encodings[0].maxBitrate = bps;
+            p.encodings[0].maxFramerate = fps;
+            p.encodings[0].scaleResolutionDownBy = 1;
+            p.encodings[0].priority = "high";
+            p.encodings[0].networkPriority = "high";
+            p.degradationPreference = "maintain-framerate";
+            await s.setParameters(p);
+          } catch (e) {}
+        }
+      }
+    }
+
+    /* ===== SALA FIXA ===== */
+    function enterRoom() {
+      if (typeof Peer === "undefined") {
+        $("lobbyWarn").textContent = "O script do PeerJS foi bloqueado pelo navegador ou adblock — desativa o escudo do Brave nesse site e aperta F5";
+        $("lobbyWarn").classList.remove("hidden");
+        return;
+      }
+      $("lobbyWarn").classList.add("hidden");
+
+      myNick = $("nickInput").value.trim() || ("Player-" + Math.floor(100 + Math.random() * 899));
+      localStorage.setItem("cfc_nick", myNick);
+      roomSlug = cleanSlug($("fixedRoomInput").value);
+      window.location.hash = "sala=" + roomSlug;
+
+      $("myNickBadge").textContent = "Nick: " + myNick;
+      $("lobbyView").classList.add("hidden");
+      $("roomView").classList.remove("hidden");
+      setConn("Entrando na sala " + roomSlug + "...", "warn");
+
+      myNodeId = "cfc-u-" + Math.random().toString(36).slice(2, 9);
+      nodePeer = new Peer(myNodeId, { config: ICE });
+
+      nodePeer.on("open", claimOrJoinAnchor);
+      nodePeer.on("connection", (conn) => {
+        conn.on("data", (m) => {
+          if (!m || typeof m !== "object") return;
+          if (m.type === "watch-start") sendStreamTo(conn);
+          else if (m.type === "watch-stop") dropViewer(conn.peer);
+          else if (m.type === "ping" && conn.open) conn.send({ type: "pong", ts: m.ts });
+        });
+        conn.on("close", () => dropViewer(conn.peer));
+      });
+
+      nodePeer.on("call", (call) => {
+        const w = watches.get(call.peer);
+        if (!w) { call.close(); return; }
+        w.call = call;
+        call.answer();
+        call.on("stream", (st) => attachStream(call.peer, st, call.peerConnection));
+        call.on("close", () => { removeWatch(call.peer, false); renderRoster(); });
+      });
+
+      nodePeer.on("error", (err) => {
+        if (err.type !== "peer-unavailable") setConn("Rede oscilando (" + err.type + ")", "warn");
+      });
+
+      clearInterval(hbTimer);
+      hbTimer = setInterval(pushPresence, 4000);
+    }
+
+    function claimOrJoinAnchor() {
+      if (!nodePeer || nodePeer.destroyed) return;
+      clearTimeout(anchorRetryTimer);
+      clearTimeout(anchorTimeout);
+      const aId = "cfc-room-" + roomSlug;
+      if (anchorPeer && !anchorPeer.destroyed) { try { anchorPeer.destroy(); } catch (e) {} }
+
+      anchorPeer = new Peer(aId, { config: ICE });
+      anchorPeer.on("open", () => {
+        isAnchor = true;
+        anchorMembers.clear();
+        setConn("Sala fixa: " + roomSlug, "live");
+        syncSelfAnchor();
+      });
+      anchorPeer.on("connection", (conn) => {
+        conn.on("data", (m) => {
+          if (m && m.type === "presence") {
+            anchorMembers.set(m.peerId, { peerId: m.peerId, nick: m.nick, sharing: !!m.sharing, quality: m.quality || "", conn });
+            broadcastRoster();
+          }
+        });
+        conn.on("close", () => {
+          for (const [k, v] of anchorMembers) if (v.conn === conn) anchorMembers.delete(k);
+          broadcastRoster();
+        });
+      });
+      anchorPeer.on("error", (err) => {
+        if (err.type === "unavailable-id") {
+          isAnchor = false;
+          try { anchorPeer.destroy(); } catch (e) {}
+          anchorPeer = null;
+          joinAnchor(aId);
+        }
+      });
+    }
+
+    function syncSelfAnchor() {
+      if (!isAnchor || !myNodeId) return;
+      anchorMembers.set(myNodeId, { peerId: myNodeId, nick: myNick, sharing: isSharing, quality: isSharing ? qLabel() : "", conn: null });
+      broadcastRoster();
+    }
+
+    function broadcastRoster() {
+      if (!isAnchor) return;
+      const list = Array.from(anchorMembers.values()).map(({ peerId, nick, sharing, quality }) => ({ peerId, nick, sharing, quality }));
+      onRoster(list);
+      anchorMembers.forEach((m) => { if (m.conn && m.conn.open) m.conn.send({ type: "roster", members: list }); });
+    }
+
+    function joinAnchor(aId) {
+      if (!nodePeer || nodePeer.destroyed) return;
+      if (anchorConn) { try { anchorConn.close(); } catch (e) {} }
+      anchorConn = nodePeer.connect(aId, { reliable: true });
+
+      clearTimeout(anchorTimeout);
+      anchorTimeout = setTimeout(() => { if (!anchorConn || !anchorConn.open) claimOrJoinAnchor(); }, 4500);
+
+      anchorConn.on("open", () => {
+        clearTimeout(anchorTimeout);
+        setConn("Sala fixa: " + roomSlug, "live");
+        pushPresence();
+      });
+      anchorConn.on("data", (m) => { if (m && m.type === "roster" && Array.isArray(m.members)) onRoster(m.members); });
+      anchorConn.on("close", () => {
+        if (!nodePeer || nodePeer.destroyed) return;
+        setConn("Reconectando sala...", "warn");
+        clearTimeout(anchorRetryTimer);
+        anchorRetryTimer = setTimeout(claimOrJoinAnchor, 300 + Math.floor(Math.random() * 700));
+      });
+    }
+
+    function pushPresence() {
+      if (!myNodeId) return;
+      if (isAnchor) { syncSelfAnchor(); return; }
+      if (anchorConn && anchorConn.open) {
+        anchorConn.send({ type: "presence", peerId: myNodeId, nick: myNick, sharing: isSharing, quality: isSharing ? qLabel() : "" });
+      }
+    }
+
+    function onRoster(members) {
+      roster = members;
+      $("onlineCountBadge").textContent = members.length + " online";
+      const online = new Set(members.map((m) => m.peerId));
+      const live = new Set(members.filter((m) => m.sharing).map((m) => m.peerId));
+
+      for (const id of Array.from(watches.keys())) {
+        if (!online.has(id) || !live.has(id)) { removeWatch(id, false); pausedIds.delete(id); }
+      }
+      for (const id of Array.from(pausedIds)) if (!live.has(id)) pausedIds.delete(id);
+
+      if (watches.size === 0) {
+        const first = members.find((m) => m.peerId !== myNodeId && m.sharing && !pausedIds.has(m.peerId));
+        if (first) startWatching(first.peerId);
+      }
+      renderRoster();
+      refreshStage();
+    }
+
+    function renderRoster() {
+      const grid = $("rosterGrid");
+      grid.innerHTML = "";
+      const list = roster.length ? roster : [{ peerId: myNodeId, nick: myNick, sharing: isSharing, quality: qLabel() }];
+
+      list.forEach((m) => {
+        const me = m.peerId === myNodeId;
+        const card = document.createElement("div");
+        card.className = "m-card" + (m.sharing ? " sharing" : "");
+        let stTxt = "Na sala", stCls = "m-st";
+        if (m.sharing) {
+          if (me) { stTxt = "Transmitindo • " + (m.quality || qLabel()); stCls += " live"; }
+          else if (watches.has(m.peerId)) { stTxt = "Assistindo • " + m.quality; stCls += " live"; }
+          else { stTxt = "Inativa • " + m.quality; stCls += " inact"; }
+        }
+        card.innerHTML = `<div class="m-info"><div class="m-name">${esc(m.nick)}${me ? " (Você)" : ""}</div><div class="${stCls}">${esc(stTxt)}</div></div>`;
+
+        if (m.sharing && !me) {
+          const b = document.createElement("button");
+          b.className = "sm " + (watches.has(m.peerId) ? "sec" : "live-btn");
+          b.textContent = watches.has(m.peerId) ? "Parar de ver" : "Assistir";
+          b.onclick = () => {
+            if (watches.has(m.peerId)) { pausedIds.add(m.peerId); removeWatch(m.peerId, true); }
+            else { pausedIds.delete(m.peerId); startWatching(m.peerId); }
+            renderRoster();
+          };
+          card.appendChild(b);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    /* ===== TRANSMITIR E TROCAR FONTE ===== */
+    $("btnStartShare").onclick = async () => {
+      if (!CAN_SHARE) return;
+      try {
+        localStream = await navigator.mediaDevices.getDisplayMedia(captureOpts());
+        const vt = localStream.getVideoTracks()[0];
+        if (vt && "contentHint" in vt) vt.contentHint = "motion";
+        isSharing = true;
+        $("btnStartShare").classList.add("hidden");
+        $("btnSwitchSource").classList.remove("hidden");
+        $("btnTogglePreview").classList.remove("hidden");
+        $("btnStopShare").classList.remove("hidden");
+        updateHostBadge();
+        renderPreview();
+        pushPresence();
+        renderRoster();
+        vt.onended = stopShare;
+      } catch (e) {}
+    };
+
+    $("btnSwitchSource").onclick = async () => {
+      if (!isSharing || !localStream) return;
+      try {
+        const ns = await navigator.mediaDevices.getDisplayMedia(captureOpts());
+        const nvt = ns.getVideoTracks()[0], nat = ns.getAudioTracks()[0] || null;
+        if (nvt && "contentHint" in nvt) nvt.contentHint = "motion";
+        const old = localStream, hadAudio = old.getAudioTracks().length > 0;
+        localStream = ns;
+
+        for (const [, v] of outViewers) {
+          const pc = v.call && v.call.peerConnection;
+          if (!pc) continue;
+          if (!hadAudio && nat && v.ctrl && v.ctrl.open) { v.ctrl.send({ type: "renegotiate" }); continue; }
+          const vs = pc.getSenders().find((s) => s.track && s.track.kind === "video");
+          if (vs && nvt) await vs.replaceTrack(nvt);
+          const as = pc.getSenders().find((s) => s.track && s.track.kind === "audio");
+          if (as) await as.replaceTrack(nat);
+          await tuneSender(pc);
+        }
+        old.getTracks().forEach((t) => t.stop());
+        const pv = $("localPreviewVideo");
+        if (pv) pv.srcObject = localStream;
+        nvt.onended = stopShare;
+      } catch (e) {}
+    };
+
+    $("btnTogglePreview").onclick = () => {
+      showPreview = !showPreview;
+      $("btnTogglePreview").textContent = showPreview ? "Ocultar Prévia" : "Mostrar Prévia";
+      renderPreview();
+    };
+
+    function stopShare() {
+      isSharing = false;
+      if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
+      for (const id of Array.from(outViewers.keys())) dropViewer(id);
+      const t = $("tile-local-preview"); if (t) t.remove();
+      $("myShareBadge").textContent = "Offline";
+      $("btnStartShare").classList.remove("hidden");
+      $("btnSwitchSource").classList.add("hidden");
+      $("btnTogglePreview").classList.add("hidden");
+      $("btnStopShare").classList.add("hidden");
+      pushPresence();
+      renderRoster();
+      refreshStage();
+    }
+    $("btnStopShare").onclick = stopShare;
+
+    function sendStreamTo(ctrl) {
+      if (!isSharing || !localStream || !nodePeer) return;
+      const vid = ctrl.peer;
+      dropViewer(vid);
+      const bps = targetBitrate();
+      const call = nodePeer.call(vid, localStream, { sdpTransform: (s) => boostSdp(s, bps) });
+      outViewers.set(vid, { call, ctrl });
+      updateHostBadge();
+      if (call && call.peerConnection) {
+        const pc = call.peerConnection;
+        pc.addEventListener("iceconnectionstatechange", () => {
+          if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") tuneSender(pc);
+          if (pc.iceConnectionState === "failed" || pc.iceConnectionState === "closed") dropViewer(vid);
+        });
+        setTimeout(() => tuneSender(pc), 900);
+      }
+      call.on("close", () => dropViewer(vid));
+    }
+
+    function dropViewer(vid) {
+      const v = outViewers.get(vid);
+      if (!v) return;
+      try { if (v.call) v.call.close(); } catch (e) {}
+      outViewers.delete(vid);
+      updateHostBadge();
+    }
+
+    function updateHostBadge() {
+      if (isSharing) $("myShareBadge").textContent = `Ao vivo • ${qLabel()} (${outViewers.size} vendo)`;
+    }
+
+    async function applyLiveQuality() {
+      if (!isSharing || !localStream) return;
+      const [w, h] = RES[$("resSelect").value], f = parseInt($("fpsSelect").value, 10);
+      const vt = localStream.getVideoTracks()[0];
+      if (vt) { try { await vt.applyConstraints({ width: { ideal: w, max: w }, height: { ideal: h, max: h }, frameRate: { ideal: f, max: f } }); } catch (e) {} }
+      for (const v of outViewers.values()) if (v.call && v.call.peerConnection) await tuneSender(v.call.peerConnection);
+      const pm = $("localPreviewMetrics"); if (pm) pm.textContent = qLabel() + " • Sem som local";
+      updateHostBadge(); pushPresence(); renderRoster();
+    }
+    ["resSelect", "fpsSelect", "bitrateSelect"].forEach((id) => $(id).addEventListener("change", applyLiveQuality));
+
+    function renderPreview() {
+      const old = $("tile-local-preview"); if (old) old.remove();
+      if (!isSharing || !localStream || !showPreview) { refreshStage(); return; }
+      const tile = document.createElement("div");
+      tile.className = "tile"; tile.id = "tile-local-preview";
+      tile.innerHTML = `<div class="t-head"><div class="t-user">Sua Prévia (${esc(myNick)})</div><div class="t-met" id="localPreviewMetrics">${qLabel()} • Sem som local</div></div><div class="v-wrap"><video id="localPreviewVideo" autoplay playsinline muted></video></div>`;
+      $("streamsStage").prepend(tile);
+      $("localPreviewVideo").srcObject = localStream;
+      refreshStage();
+    }
+
+    /* ===== ASSISTIR + ZOOM E ARRASTE ===== */
+    function bindZoom(wrap, vid, bOut, bRst, bIn) {
+      const z = { s: 1, x: 0, y: 0, d: false, sx: 0, sy: 0, ox: 0, oy: 0, pd: 0, ps: 1 };
+      const apply = () => {
+        const mx = Math.max(0, (wrap.clientWidth * (z.s - 1)) / 2);
+        const my = Math.max(0, (wrap.clientHeight * (z.s - 1)) / 2);
+        z.x = z.s <= 1 ? 0 : Math.max(-mx, Math.min(mx, z.x));
+        z.y = z.s <= 1 ? 0 : Math.max(-my, Math.min(my, z.y));
+        vid.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.s})`;
+        bRst.textContent = Math.round(z.s * 100) + "%";
+        wrap.style.cursor = z.s > 1 ? (z.d ? "grabbing" : "grab") : "default";
+        wrap.style.touchAction = z.s > 1 ? "none" : "pan-y";
+      };
+      const setS = (n) => { z.s = Math.max(1, Math.min(4, Math.round(n * 100) / 100)); apply(); };
+      bIn.onclick = () => setS(z.s + 0.25);
+      bOut.onclick = () => setS(z.s - 0.25);
+      bRst.onclick = () => setS(1);
+      wrap.ondblclick = (e) => { if (e.target.tagName !== "BUTTON") setS(z.s > 1 ? 1 : 2); };
+
+      const onMove = (e) => { if (!z.d) return; z.x = z.ox + (e.clientX - z.sx); z.y = z.oy + (e.clientY - z.sy); apply(); };
+      const onUp = () => { if (!z.d) return; z.d = false; apply(); };
+      wrap.onmousedown = (e) => { if (z.s <= 1 || e.target.tagName === "BUTTON") return; z.d = true; z.sx = e.clientX; z.sy = e.clientY; z.ox = z.x; z.oy = z.y; apply(); };
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+      window.addEventListener("resize", apply);
+
+      wrap.addEventListener("touchstart", (e) => {
+        if (e.target.tagName === "BUTTON") return;
+        if (e.touches.length === 2) {
+          z.pd = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          z.ps = z.s; z.d = false;
+        } else if (e.touches.length === 1 && z.s > 1) {
+          z.d = true; z.sx = e.touches[0].clientX; z.sy = e.touches[0].clientY; z.ox = z.x; z.oy = z.y;
+        }
+      }, { passive: true });
+      wrap.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && z.pd > 0) {
+          e.preventDefault();
+          const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          setS(z.ps * (dist / z.pd));
+        } else if (e.touches.length === 1 && z.d && z.s > 1) {
+          e.preventDefault(); z.x = z.ox + (e.touches[0].clientX - z.sx); z.y = z.oy + (e.touches[0].clientY - z.sy); apply();
+        }
+      }, { passive: false });
+      wrap.addEventListener("touchend", () => { z.d = false; z.pd = 0; apply(); });
+      apply();
+
+      return () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("mouseup", onUp); window.removeEventListener("resize", apply); };
+    }
+
+    function startWatching(id) {
+      if (!nodePeer || nodePeer.destroyed || id === myNodeId || watches.has(id)) return;
+      const m = roster.find((x) => x.peerId === id);
+      const tile = document.createElement("div");
+      tile.className = "tile"; tile.id = "watch-tile-" + id;
+      tile.innerHTML = `
+        <div class="t-head"><div class="t-user">${esc(m ? m.nick : "Tela")}</div><div class="t-met" id="met-${id}">Conectando...</div></div>
+        <div class="v-wrap" id="wrap-${id}">
+          <div class="a-unlock hidden" id="unl-${id}"><button class="sm">Tocar para liberar som</button></div>
+          <video id="vid-${id}" autoplay playsinline></video>
+        </div>
+        <div class="t-foot">
+          <div class="cluster">
+            <button class="sec sm" id="mut-${id}">Som</button>
+            <input type="range" id="vol-${id}" min="0" max="1" step="0.05" value="1" />
+            <div class="z-box"><button class="sec" id="zo-${id}">-</button><button class="sec" id="zr-${id}">100%</button><button class="sec" id="zi-${id}">+</button></div>
+          </div>
+          <div class="cluster">
+            <button class="sec sm" id="pip-${id}">Flutuante</button>
+            <button class="sec sm" id="fs-${id}">Tela Cheia</button>
+            <button class="red sm" id="sw-${id}">Parar de ver</button>
+          </div>
+        </div>`;
+      $("streamsStage").appendChild(tile);
+
+      const vid = $("vid-" + id), wrap = $("wrap-" + id), met = $("met-" + id), unl = $("unl-" + id);
+      const mut = $("mut-" + id), vol = $("vol-" + id);
+      const cleanupZoom = bindZoom(wrap, vid, $("zo-" + id), $("zr-" + id), $("zi-" + id));
+      const ctrl = nodePeer.connect(id, { reliable: true });
+      const entry = { call: null, ctrl, tile, vid, met, unl, stT: null, pT: null, ping: "--", cleanupZoom };
+      watches.set(id, entry);
+      refreshStage();
+
+      ctrl.on("open", () => {
+        ctrl.send({ type: "watch-start" });
+        entry.pT = setInterval(() => { if (ctrl.open) ctrl.send({ type: "ping", ts: Date.now() }); }, 2000);
+      });
+      ctrl.on("data", (d) => {
+        if (!d || typeof d !== "object") return;
+        if (d.type === "pong" && d.ts) entry.ping = Math.max(1, Math.round((Date.now() - d.ts) / 2)) + " ms";
+        else if (d.type === "renegotiate") {
+          if (entry.call) { try { entry.call.close(); } catch (e) {} entry.call = null; }
+          if (ctrl.open) ctrl.send({ type: "watch-start" });
+        }
+      });
+      ctrl.on("close", () => { removeWatch(id, false); renderRoster(); });
+
+      unl.querySelector("button").onclick = () => { vid.muted = false; vid.volume = parseFloat(vol.value); vid.play().catch(() => {}); unl.classList.add("hidden"); mut.textContent = "Som"; };
+      mut.onclick = () => { vid.muted = !vid.muted; mut.textContent = vid.muted ? "Mudo" : "Som"; };
+      vol.oninput = (e) => { const v = parseFloat(e.target.value); vid.volume = v; if (v > 0 && vid.muted) { vid.muted = false; mut.textContent = "Som"; } };
+      $("pip-" + id).onclick = async () => { try { if (document.pictureInPictureElement === vid) await document.exitPictureInPicture(); else if (vid.readyState >= 2) await vid.requestPictureInPicture(); } catch (e) {} };
+      $("fs-" + id).onclick = () => { if (document.fullscreenElement === tile) document.exitFullscreen(); else tile.requestFullscreen().catch(() => {}); };
+      $("sw-" + id).onclick = () => { pausedIds.add(id); removeWatch(id, true); renderRoster(); };
+    }
+
+    function attachStream(id, st, pc) {
+      const w = watches.get(id); if (!w) return;
+      w.vid.srcObject = st; w.vid.muted = false;
+      w.vid.play().catch(() => { w.vid.muted = true; w.vid.play().catch(() => {}); w.unl.classList.remove("hidden"); });
+      if (pc) pc.getReceivers().forEach((r) => { if ("playoutDelayHint" in r) r.playoutDelayHint = 0; if ("jitterBufferTarget" in r) r.jitterBufferTarget = 0; });
+
+      clearInterval(w.stT);
+      w.stT = setInterval(async () => {
+        let res = w.vid.videoWidth ? `${w.vid.videoWidth}x${w.vid.videoHeight}` : "--", fps = "--";
+        if (pc) {
+          try {
+            (await pc.getStats()).forEach((r) => {
+              if (r.type === "inbound-rtp" && r.kind === "video") {
+                if (r.framesPerSecond) fps = Math.round(r.framesPerSecond) + " fps";
+                if (r.frameWidth && r.frameHeight) res = `${r.frameWidth}x${r.frameHeight}`;
+              }
+            });
+          } catch (e) {}
+        }
+        w.met.textContent = `${res} • ${fps} • ${w.ping}`;
+      }, 1200);
+    }
+
+    function removeWatch(id, notify) {
+      const w = watches.get(id); if (!w) return;
+      clearInterval(w.stT); clearInterval(w.pT);
+      if (w.cleanupZoom) w.cleanupZoom();
+      if (notify && w.ctrl && w.ctrl.open) { try { w.ctrl.send({ type: "watch-stop" }); } catch (e) {} }
+      try { if (w.call) w.call.close(); } catch (e) {}
+      try { if (w.ctrl) w.ctrl.close(); } catch (e) {}
+      if (w.tile) w.tile.remove();
+      watches.delete(id);
+      refreshStage();
+    }
+
+    function refreshStage() {
+      const n = $("streamsStage").children.length;
+      $("emptyStage").classList.toggle("hidden", n > 0);
+      $("streamsStage").classList.toggle("multi", n > 1);
+    }
+
+    function leaveRoom() {
+      stopShare();
+      for (const id of Array.from(watches.keys())) removeWatch(id, true);
+      pausedIds.clear();
+      clearInterval(hbTimer); clearTimeout(anchorRetryTimer); clearTimeout(anchorTimeout);
+      try { if (anchorConn) anchorConn.close(); } catch (e) {}
+      try { if (anchorPeer) anchorPeer.destroy(); } catch (e) {}
+      try { if (nodePeer) nodePeer.destroy(); } catch (e) {}
+      anchorConn = anchorPeer = nodePeer = null; isAnchor = false; roster = [];
+      $("roomView").classList.add("hidden");
+      $("lobbyView").classList.remove("hidden");
+    }
+
+    async function copyLink(btn) {
+      const slug = cleanSlug($("roomView").classList.contains("hidden") ? $("fixedRoomInput").value : roomSlug);
+      const url = window.location.href.split("#")[0] + "#sala=" + slug;
+      try { await navigator.clipboard.writeText(url); } catch (e) { prompt("Copie o link fixo:", url); return; }
+      const old = btn.textContent; btn.textContent = "Link Copiado";
+      setTimeout(() => (btn.textContent = old), 1800);
+    }
+
+    $("btnEnterRoom").onclick = enterRoom;
+    $("nickInput").onkeydown = (e) => { if (e.key === "Enter") enterRoom(); };
+    $("fixedRoomInput").onkeydown = (e) => { if (e.key === "Enter") enterRoom(); };
+    $("btnCopyLobbyLink").onclick = () => copyLink($("btnCopyLobbyLink"));
+    $("btnCopyRoomLink").onclick = () => copyLink($("btnCopyRoomLink"));
+    $("btnLeaveRoom").onclick = leaveRoom;
+    $("myNickBadge").onclick = () => {
+      const n = prompt("Digite seu novo nickname:", myNick);
+      if (n && n.trim()) {
+        myNick = n.trim().slice(0, 22); localStorage.setItem("cfc_nick", myNick);
+        $("myNickBadge").textContent = "Nick: " + myNick;
+        pushPresence(); renderRoster();
+      }
+    };
+
+    window.addEventListener("load", () => {
+      if (myNick) $("nickInput").value = myNick;
+      const h = window.location.hash;
+      if (h && h.startsWith("#sala=")) $("fixedRoomInput").value = cleanSlug(h.replace("#sala=", ""));
+    });
+    window.addEventListener("beforeunload", () => {
+      try { if (anchorPeer) anchorPeer.destroy(); } catch (e) {}
+      try { if (nodePeer) nodePeer.destroy(); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
